@@ -6,6 +6,7 @@ from html import unescape
 from xml.etree import ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from render_stack_svg import TOOLS
 from build_profile import build, PROFILE, read
 from fetch_contributions import fetch_days, compute_current_streak
 from bs4 import BeautifulSoup
@@ -32,7 +33,7 @@ class ProfileTests(unittest.TestCase):
                 "</details>"
             )[0]
             self.assertIn(row["sha"], section)
-        self.assertEqual(3, text.count("<picture>"))
+        self.assertEqual(4, text.count("<picture>"))
         for project in PROFILE["projects"]:
             self.assertIn("github.com/Cherish01-spec/" + project[0], text)
 
@@ -62,9 +63,23 @@ class ProfileTests(unittest.TestCase):
                     rgb = bytes.fromhex(cell.find("{*}rect").get("fill")[1:])
                     self.assertGreater(rgb[1], max(rgb[0], rgb[2]))
 
+    def test_skill_logos(self):
+        for theme in ("light", "dark"):
+            for layout in ("", "mobile/"):
+                svg = ET.fromstring(self.files[f"assets/{theme}/{layout}stack.svg"])
+                labels = svg.findall("{*}text")
+                self.assertEqual([t.text for t in labels], list(TOOLS))
+                logos = svg.findall("{*}g")
+                self.assertEqual(len(logos), len(labels))
+                for logo, label in zip(logos, labels):
+                    self.assertTrue(logo.findall(".//{*}image") or logo.findall(".//{*}path"))
+                    self.assertEqual(label.get("text-anchor"), "middle")
+
     def test_without_images(self):
         doc = BeautifulSoup(self.files["README.md"], "html.parser")
-        for tag in doc.select("picture,details"):
+        for image in doc.select("picture img"):
+            image.parent.replace_with(image["alt"])
+        for tag in doc.select("details"):
             tag.decompose()
         text = doc.get_text(" ", strip=True)
         self.assertIn("Cherish Kumar Satpathy", text)

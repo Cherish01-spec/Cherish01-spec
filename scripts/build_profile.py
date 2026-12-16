@@ -7,6 +7,7 @@ from pathlib import Path
 from html import escape
 from svg_common import ROOT, PROFILE, Card, read
 import render_header_svg as header
+import render_stack_svg as stack
 import render_heatmap_svg as calendar
 from validate_profile import validate
 from public_log import fetch_log, history
@@ -121,10 +122,16 @@ def readme(data, log):
             f'<em>{escape(location)}</em><br>\n{escape(" ".join(details))}</p>'
         )
     parts.append("<h2>Skills</h2>")
-    parts.append("<p>" + " · ".join(map(escape, PROFILE["primary"])) + "</p>")
+    if not set(stack.TOOLS).issubset(PROFILE["skills"]):
+        raise ValueError("Technology logos do not match the skill list")
+    parts.append(picture("stack", ", ".join(stack.TOOLS)))
+    focus = [skill for skill in PROFILE["primary"] if skill not in stack.TOOLS]
+    parts.append("<p>" + " &middot; ".join(map(escape, focus)) + "</p>")
     groups = []
     for category, skills in PROFILE["skill_groups"].items():
-        names = ", ".join(skills)
+        names = ", ".join(skill for skill in skills if skill not in stack.TOOLS)
+        if not names:
+            continue
         groups.append(f"<li><strong>{escape(category)}</strong> — {escape(names)}</li>")
     parts.append(
         "<details><summary>Additional skills</summary>\n<ul>\n"
@@ -180,6 +187,7 @@ def build(refresh=False):
         files[path("year-calendar", theme)] = year_calendar(Card(theme), year_days(data))
         for mobile in (False, True):
             c = Card(theme, 420 if mobile else 840)
+            files[path("stack", theme, mobile)] = stack.render(c)
             files[path("header", theme, mobile)] = header.render(c, log)
             files[path("contrib-heatmap", theme, mobile)] = calendar.render(c, data)
     validate(files, data)

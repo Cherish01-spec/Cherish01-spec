@@ -31,14 +31,15 @@ Designed and deployed a chatbot and dashboard for querying CSV data in plain lan
 
 <h2>Skills</h2>
 
-<p>Python · PostgreSQL · Computer Vision · Deep Learning · LLM APIs</p>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/dark/mobile/stack.svg#still"><source media="(max-width: 600px) and (prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="./assets/light/mobile/stack.svg#still"><source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/dark/stack.svg#still"><source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="./assets/light/stack.svg#still"><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/dark/mobile/stack.svg"><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/light/mobile/stack.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/stack.svg"><img width="840" src="./assets/light/stack.svg" alt="Python, PyTorch, Scikit-Learn, NumPy, Pandas, FastAPI, PostgreSQL, MySQL, MongoDB, Git, GitHub, Docker"></picture>
+
+<p>Computer Vision &middot; Deep Learning &middot; LLM APIs</p>
 
 <details><summary>Additional skills</summary>
 <ul>
-<li><strong>Machine learning</strong> — Machine Learning, Image Classification, PyTorch, Scikit-Learn, NumPy, Pandas</li>
+<li><strong>Machine learning</strong> — Machine Learning, Image Classification</li>
 <li><strong>Language models</strong> — Generative AI, LLMs, RAG, Prompt Engineering, AI Agents, NLP, Embeddings</li>
-<li><strong>Data and APIs</strong> — MySQL, MongoDB, FastAPI, Vector Databases, REST APIs</li>
-<li><strong>Development</strong> — Git, GitHub, Docker</li>
+<li><strong>Data and APIs</strong> — Vector Databases, REST APIs</li>
 </ul>
 </details>
 
