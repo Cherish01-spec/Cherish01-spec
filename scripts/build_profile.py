@@ -55,19 +55,48 @@ def picture(name, alt):
     return "".join(lines)
 
 
-def divider(c):
+def year_days(data):
+    year = data["range"]["end"][:4]
+    days = [d for d in data["days"] if d["date"].startswith(year + "-")]
+    if not days or days[0]["date"] != year + "-01-01":
+        raise ValueError("Missing start of contribution year")
+    return days
+
+
+def year_label(days):
+    total = sum(d["count"] for d in days)
+    return (
+        f'{total:,} contributions in {days[0]["date"][:4]} through {days[-1]["date"]}'
+    )
+
+
+def divider(c, days):
+    """Sunday-first GitHub grid. Leave future dates and last year's cells blank."""
+    from datetime import date
     from svg_common import group, rect
 
-    body = ""
-    for col in range(60):
-        for row in range(3):
-            level = (col * 7 + row * 3 + col // 5) % 5
-            body += group(
-                rect(col * 14, row * 14, 11, 11, c.blue[level], 2),
-                col * 0.027 + row * 0.07,
-                "pop",
-            )
-    return c.svg("Blue contribution squares", body, 40)
+    first = date.fromisoformat(days[0]["date"])
+    offset = (first.weekday() + 1) % 7
+    weeks = (offset + (date(first.year, 12, 31) - first).days) // 7 + 1
+    step = c.w / weeks
+    colors = (
+        ["#eff2f5", "#aceebb", "#4ac26b", "#2da44e", "#116329"]
+        if c.light
+        else ["#151b23", "#033a16", "#196c2e", "#2ea043", "#56d364"]
+    )
+    body = c.text(1, 22, year_label(days), 19, c.ink, True)
+    for i, day in enumerate(days):
+        col, row = divmod(i + offset, 7)
+        x = round(col * step, 2)
+        if day["date"].endswith("-01"):
+            month = date.fromisoformat(day["date"]).strftime("%b")
+            body += c.text(x, 48, month, 15, c.muted)
+        size = round(step - 2.5, 2)
+        square = rect(x, round(56 + row * step, 2), size, size, colors[day["level"]], 2)
+        body += group(
+            f'<title>{day["date"]} ? {day["count"]}</title>' + square, i * 0.004, "pop"
+        )
+    return c.svg(year_label(days), body, round(56 + 7 * step), 26)
 
 
 def readme(data, log):
@@ -76,7 +105,7 @@ def readme(data, log):
         "<h1>Cherish Kumar Satpathy</h1>",
         f'<p><strong>AI/ML Developer</strong> · <a href="{URLS["portfolio"]}">Portfolio</a></p>',
         f'<p>{escape(PROFILE["bio"][0])}</p>',
-        picture("divider", ""),
+        picture("divider", year_label(year_days(data))),
         "<h2>Selected projects</h2>",
     ]
     for repo, title, desc, _, src, label in PROFILE["projects"][:3]:
@@ -148,7 +177,7 @@ def build(refresh=False):
                 json.dumps(value, indent=2, ensure_ascii=False) + "\n"
             )
     for theme in ("dark", "light"):
-        files[path("divider", theme)] = divider(Card(theme))
+        files[path("divider", theme)] = divider(Card(theme), year_days(data))
         for mobile in (False, True):
             c = Card(theme, 420 if mobile else 840)
             files[path("header", theme, mobile)] = header.render(c, log)

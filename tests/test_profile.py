@@ -43,9 +43,24 @@ class ProfileTests(unittest.TestCase):
             self.assertIn("$ git log", art)
             self.assertNotIn("Public commits", art)
             self.assertNotIn("@Cherish01-spec", art)
-            self.assertEqual(
-                180, self.files[f"assets/{theme}/divider.svg"].count('class="pop"')
+            data = read("data/contributions.json")
+            days = [
+                d for d in data["days"] if d["date"][:4] == data["range"]["end"][:4]
+            ]
+            art = ET.fromstring(self.files[f"assets/{theme}/divider.svg"])
+            cells = art.findall(".//{*}g")
+            self.assertEqual(len(days), len(cells))
+            self.assertIn(
+                f"{sum(d['count'] for d in days):,} contributions",
+                art.find("{*}title").text,
             )
+            for day, cell in zip(days, cells):
+                self.assertEqual(
+                    cell.find("{*}title").text, f"{day['date']} ? {day['count']}"
+                )
+                if day["count"]:
+                    rgb = bytes.fromhex(cell.find("{*}rect").get("fill")[1:])
+                    self.assertGreater(rgb[1], max(rgb[0], rgb[2]))
 
     def test_without_images(self):
         doc = BeautifulSoup(self.files["README.md"], "html.parser")
