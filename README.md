@@ -6,7 +6,7 @@
 
 <p>I build Python applications that turn questions into SQL queries and use computer vision to analyze images and video.</p>
 
-<picture><source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/dark/year-calendar.svg#still"><source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="./assets/light/year-calendar.svg#still"><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/year-calendar.svg"><img width="840" src="./assets/light/year-calendar.svg" alt="306 contributions in 2026 through 2026-12-16"></picture>
+<picture><source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/dark/year-calendar.svg#still"><source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="./assets/light/year-calendar.svg#still"><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/year-calendar.svg"><img width="840" src="./assets/light/year-calendar.svg" alt="308 contributions in 2026 through 2026-12-16"></picture>
 
 <h2>Selected projects</h2>
 
@@ -54,6 +54,10 @@ Designed and deployed a chatbot and dashboard for querying CSV data in plain lan
 
 <details><summary><strong>2026</strong></summary>
 <ul>
+<li><code>2026-12-16</code> <a href="https://github.com/Cherish01-spec/Cherish01-spec/commit/cbf28c04b91600e6a86fe64f6b0d7ee5592ada2d"><code>cbf28c0</code></a> Serve the green contribution calendar at dedicated year-calendar URLs · <small>Cherish01-spec/Cherish01-spec</small></li>
+<li><code>2026-12-16</code> <a href="https://github.com/Cherish01-spec/Cherish01-spec/commit/9f633ea98088547134da4f4181970132f932e5fc"><code>9f633ea</code></a> chore: refresh contribution graph [skip ci] · <small>Cherish01-spec/Cherish01-spec</small></li>
+<li><code>2026-12-16</code> <a href="https://github.com/Cherish01-spec/Cherish01-spec/commit/928d2110c0415c8edf5c418324feebe0ba5e7621"><code>928d211</code></a> Merge branch &#x27;main&#x27; of https://github.com/Cherish01-spec/Cherish01-spec · <small>Cherish01-spec/Cherish01-spec</small></li>
+<li><code>2026-12-16</code> <a href="https://github.com/Cherish01-spec/Cherish01-spec/commit/cc400d875dcd0519c431851c7007267fb7f4c175"><code>cc400d8</code></a> Update contribution data and enhance profile generation · <small>Cherish01-spec/Cherish01-spec</small></li>
 <li><code>2026-12-16</code> <a href="https://github.com/Cherish01-spec/Cherish01-spec/commit/a1eb8a697c98f1c8f759d9333f3a7a611090ce99"><code>a1eb8a6</code></a> chore: refresh contribution graph [skip ci] · <small>Cherish01-spec/Cherish01-spec</small></li>
 <li><code>2026-12-16</code> <a href="https://github.com/Cherish01-spec/Cherish01-spec/commit/8168eacec701c40b91992009dcc53a77dd1a09ed"><code>8168eac</code></a> Merge branch &#x27;main&#x27; of https://github.com/Cherish01-spec/Cherish01-spec · <small>Cherish01-spec/Cherish01-spec</small></li>
 <li><code>2026-12-16</code> <a href="https://github.com/Cherish01-spec/Cherish01-spec/commit/8a91e28ec685f0253c18d90215bd3539b8f5586d"><code>8a91e28</code></a> Add animated divider SVG for visual enhancement in light theme · <small>Cherish01-spec/Cherish01-spec</small></li>
