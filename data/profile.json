@@ -1,0 +1,80 @@
+{
+  "bio": [
+    "Hi there! 👋 I'm Cherish",
+    "I am a passionate AI/ML Developer and Computer Vision Enthusiast.",
+    "Exploring the frontiers of Deep Learning, Generative AI, and LLMs.",
+    "Building intelligent systems and conversational agents.",
+    "Always eager to learn new tech and solve complex problems.",
+    "\"Transforming data into intelligent insights!\""
+  ],
+  "experience": [
+    [
+      "DRDO - Integrated Test Range (ITR)",
+      "Chandipur, Odisha, India",
+      "AI/ML Summer Trainee",
+      "Researched and developed a Deep Learning and Computer Vision pipeline for multi-class brain tumor classification using MRI imaging data.",
+      "Explored and applied YOLOv8-based computer vision techniques for real-time image segmentation and classification tasks."
+    ],
+    [
+      "Tata Steel Ltd.",
+      "Jamshedpur, India",
+      "Software Engineer Intern",
+      "Designed and deployed an AI-powered data analysis chatbot and dashboard capable of interacting with structured CSV data through a conversational interface.",
+      "Integrated LLM APIs and executed comprehensive data preprocessing, data cleaning, and database integration to improve operational efficiency of the chatbot."
+    ]
+  ],
+  "skills": [
+    "Machine Learning",
+    "Deep Learning",
+    "Generative AI",
+    "LLMs",
+    "RAG",
+    "Prompt Engineering",
+    "AI Agents",
+    "NLP",
+    "Computer Vision",
+    "Image Classification",
+    "Embeddings",
+    "Python",
+    "PostgreSQL",
+    "MySQL",
+    "MongoDB",
+    "PyTorch",
+    "Scikit-Learn",
+    "NumPy",
+    "Pandas",
+    "FastAPI",
+    "Vector Databases",
+    "REST APIs",
+    "Git",
+    "GitHub",
+    "Docker",
+    "LLM APIs"
+  ],
+  "projects": [
+    [
+      "ai-business-intelligence-chatbot",
+      "AI Business Intelligence",
+      "Ask questions in plain English, generate SQL and visualize PostgreSQL results.",
+      "Python  /  PostgreSQL"
+    ],
+    [
+      "Brain_Tumor_Detection",
+      "Brain Tumor Detection",
+      "Segment brain tumors in MRI scans with YOLOv8 and explore results in Streamlit.",
+      "PyTorch  /  OpenCV"
+    ],
+    [
+      "YOLO-Object-Detection",
+      "YOLO Object Detection",
+      "Detect and count objects in images, video or a live camera feed with YOLOv3.",
+      "Python  /  Tkinter"
+    ],
+    [
+      "HEXAFY",
+      "HEXAFY",
+      "Browse courses and internships on a site with a certificate verification page.",
+      "HTML  /  CSS  /  JavaScript"
+    ]
+  ]
+}
