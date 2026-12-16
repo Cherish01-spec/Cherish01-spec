@@ -21,8 +21,14 @@ def rect(x, y, w, h, fill, r=3, extra=""):
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}" {extra}/>'
 
 
+SPEED = 0.42
+CYCLE = 0.68
+
+
 def group(content, delay=0, effect="rise"):
-    return f'<g class="{effect}" style="animation-delay:{delay:.2f}s">{content}</g>'
+    return (
+        f'<g class="{effect}" style="animation-delay:{delay*SPEED:.3f}s">{content}</g>'
+    )
 
 
 def png(name, x, y, size):
@@ -70,7 +76,16 @@ class Card:
         ), y + step * len(lines)
 
     def logo(self, slug, x, y, size):
-        return f'<g transform="translate({x} {y}) scale({size/24:.4f})"><path fill="{self.accent}" d="{ICONS[slug]}"/></g>'
+        if slug not in ("github", "vercel", "langchain"):
+            data = base64.b64encode(ICONS[slug].encode()).decode()
+            halo = (
+                ' style="filter:drop-shadow(0 0 1px #fff)"'
+                if not self.light and slug in ("pandas", "mysql")
+                else ""
+            )
+            return f'<image x="{x}" y="{y}" width="{size}" height="{size}"{halo} xlink:href="data:image/svg+xml;base64,{data}"/>'
+        color = ("#1c3c3c" if slug == "langchain" else "#000") if self.light else "#fff"
+        return f'<g transform="translate({x} {y}) scale({size/24:.4f})"><path fill="{color}" d="{ICONS[slug]}"/></g>'
 
     def title(self, label):
         return (
@@ -84,6 +99,7 @@ class Card:
         )
 
     def svg(self, title, body, height, duration=18, css=""):
+        duration *= CYCLE
         motion = ""
         for name, transform in [
             ("rise", "translateY(9px)"),
@@ -94,7 +110,7 @@ class Card:
         ]:
             motion += (
                 f"@keyframes {name}{{0%,100%{{opacity:0;transform:{transform}}}"
-                "4%,81%{opacity:1;transform:none}86%{opacity:0;transform:scale(.94)}}"
+                "2%,86%{opacity:1;transform:none}89%{opacity:0;transform:scale(.94)}}"
                 f".{name}{{transform-box:fill-box;transform-origin:"
                 f'{"top" if name=="grow" else "center"};animation:{name} {duration}s ease-in-out infinite both}}'
             )
@@ -102,7 +118,6 @@ class Card:
             f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
             f'width="{self.w}" height="{height}" viewBox="0 0 {self.w} {height}" role="img" id="still">'
             f"<title>{escape(title)}</title><style>@media (prefers-reduced-motion:no-preference){{{motion}{css}}}svg:target *{{animation:none!important}}</style>"
-            + rect(0, 0, self.w, height, self.bg, 18)
             + body
             + "</svg>\n"
         )

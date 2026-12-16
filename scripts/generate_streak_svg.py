@@ -1,5 +1,7 @@
 """Highlight consecutive days only from the validated account calendar."""
 
+from svg_common import SPEED, CYCLE
+
 
 def highlight(c, days, longest, cell):
     if not longest["length"]:
@@ -13,7 +15,7 @@ def highlight(c, days, longest, cell):
         raise ValueError("Invalid longest streak")
     overlay = ""
     for j, i in enumerate(selected):
-        delay = 2.6 + 5 * j / len(selected)
+        delay = SPEED * (2.6 + 5 * j / len(selected))
         overlay += f'<g class="highlight" style="animation-delay:{delay:.3f}s">{cell(i,c.ink)}</g>'
     css = "@keyframes light{0%,100%{opacity:0}1%,55%{opacity:1}60%{opacity:0}}.highlight{animation:light 26s linear infinite both}"
-    return overlay, css
+    return overlay, css.replace("26s", f"{26*CYCLE}s")

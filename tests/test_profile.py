@@ -30,12 +30,16 @@ class ProfileTests(unittest.TestCase):
     def test_squares(self):
         for theme in ("dark", "light"):
             art = self.files[f"assets/{theme}/header.svg"]
-            self.assertEqual(1600, art.count('width="6.65"'))
+            self.assertEqual(96, art.count('xml:space="preserve"'))
+            self.assertIn("Public commits", art)
+            self.assertNotIn("@Cherish01-spec", art)
             for layout in ("", "mobile/"):
                 grid = self.files[f"assets/{theme}/{layout}languages.svg"]
                 self.assertEqual(100, grid.count('class="pop"'))
                 stack = self.files[f"assets/{theme}/{layout}stack.svg"]
                 self.assertEqual(26, stack.count('class="flip"'))
+                self.assertEqual(24, stack.count("data:image/svg+xml"))
+                self.assertNotIn('<rect x="24" y="80"', stack)
         self.assertEqual([34, 33, 33], allocate([1, 1, 1]))
 
     def test_streak(self):
@@ -68,7 +72,13 @@ class ProfileTests(unittest.TestCase):
         for name, svg in self.files.items():
             if not name.endswith(".svg"):
                 continue
-            self.assertEqual("still", ET.fromstring(svg).attrib["id"])
+            root = ET.fromstring(svg)
+            self.assertEqual("still", root.attrib["id"])
+            for r in root.findall(".//{*}rect"):
+                self.assertNotEqual(
+                    (root.get("width"), root.get("height")),
+                    (r.get("width"), r.get("height")),
+                )
             self.assertIn("svg:target", svg)
             self.assertIn("infinite both", svg)
             self.assertIn("#still", self.files["README.md"])

@@ -38,9 +38,7 @@ def experience(c):
     y = 100
     for i, (org, city, role, *details) in enumerate(PROFILE["experience"]):
         start = y - 6
-        block = rect(60, y - 19, 48, 48, "white", 10) + png(
-            ["drdo", "tata"][i], 64, y - 15, 40
-        )
+        block = png(["drdo", "tata"][i], 64, y - 15, 40)
         heading, y = c.paragraph(
             120, y, org, 24 if mobile else 52, 18 if mobile else 23, 25, bold=True
         )

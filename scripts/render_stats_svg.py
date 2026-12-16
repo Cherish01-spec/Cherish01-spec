@@ -77,7 +77,7 @@ def activity(c, data):
     w = (c.w - 36) // cols
     for i, (title, val, detail) in enumerate(tiles):
         x, y = 22 + i % cols * w, 80 + i // cols * 114
-        tile = rect(x, y, w - 8, 106, c.surface, 10)
+        tile = ""
         tile += c.text(x + 12, y + 25, title, 17, c.muted, True)
         tile += c.text(x + 12, y + 63, val, 32, c.accent, True)
         tile += c.text(x + 12, y + 89, detail, 14 if cols == 2 else 17)

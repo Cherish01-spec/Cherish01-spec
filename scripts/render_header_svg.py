@@ -1,58 +1,61 @@
-from PIL import Image, ImageOps
-from svg_common import ROOT, rect, group
+"""Use the original portrait's exact ASCII rows, without the terminal chrome."""
 
-# Five columns by seven rows. Each integer encodes one row, left to right.
-FONT = {
-    "C": [15, 16, 16, 16, 16, 16, 15],
-    "H": [17, 17, 17, 31, 17, 17, 17],
-    "E": [31, 16, 16, 30, 16, 16, 31],
-    "R": [30, 17, 17, 30, 20, 18, 17],
-    "I": [31, 4, 4, 4, 4, 4, 31],
-    "S": [15, 16, 16, 14, 1, 1, 30],
-    "K": [17, 18, 20, 24, 20, 18, 17],
-    "U": [17, 17, 17, 17, 17, 17, 14],
-    "M": [17, 27, 21, 21, 17, 17, 17],
-    "A": [14, 17, 17, 31, 17, 17, 17],
-    "T": [31, 4, 4, 4, 4, 4, 4],
-    "P": [30, 17, 17, 30, 16, 16, 16],
-    "Y": [17, 17, 10, 4, 4, 4, 4],
-}
+from html import escape
+from xml.etree import ElementTree
+from svg_common import ROOT, group, rect
+
+DIGITS = [
+    [14, 17, 17, 17, 17, 17, 14],
+    [4, 12, 4, 4, 4, 4, 14],
+    [14, 17, 1, 2, 4, 8, 31],
+    [30, 1, 1, 14, 1, 1, 30],
+    [2, 6, 10, 18, 31, 2, 2],
+    [31, 16, 16, 30, 1, 1, 30],
+    [14, 16, 16, 30, 17, 17, 14],
+    [31, 1, 2, 4, 8, 8, 8],
+    [14, 17, 17, 14, 17, 17, 14],
+    [14, 17, 17, 15, 1, 1, 14],
+]
 
 
-def render(c):
-    with Image.open(ROOT / "source-photo.png") as image:
-        photo = ImageOps.fit(
-            image.convert("RGB"),
-            (40, 40),
-            bleed=0.055,
-            centering=(0.5, 0.25),
-            method=Image.Resampling.LANCZOS,
+def render(c, commits):
+    portrait = ElementTree.parse(ROOT / "cherish-ascii.svg")
+    rows = portrait.findall(".//{*}g/{*}text")
+    if len(rows) != 96:
+        raise ValueError("Unexpected ASCII portrait")
+    body = ""
+    for i, row in enumerate(rows):
+        line = (
+            f'<text xml:space="preserve" x="0" y="{8+i*4}" fill="{c.ink}" '
+            'font-family="Consolas,monospace" font-size="3.8" textLength="384" '
+            f'lengthAdjust="spacingAndGlyphs">{escape(row.text)}</text>'
         )
-    body = c.text(24, 34, "@Cherish01-spec", 21, c.accent, True, mono=True)
-    body += c.text(816, 34, "AI/ML Developer", 21, c.muted, True, "end", True)
-    diagonals = [""] * 79
-    for y in range(40):
-        for x in range(40):
-            color = "#%02x%02x%02x" % photo.getpixel((x, y))
-            diagonals[x + y] += rect(24 + x * 7, 54 + y * 7, 6.65, 6.65, color, 0.8)
-    body += "".join(group(row, i * 0.022, "fade") for i, row in enumerate(diagonals))
-    letters = [""] * 47
-    for y in range(25):
-        for x in range(47):
-            a, b = 329 + x * 10.4, 65 + y * 10.4
-            a, b = round(a, 1), round(b, 1)
-            body += rect(a, b, 8.5, 8.5, c.blue[0], 1.6)
-            word = ["CHERISH", "KUMAR", "SATPATHY"][y // 9]
-            if (
-                y % 9 < 7
-                and x // 6 < len(word)
-                and x % 6 < 5
-                and FONT[word[x // 6]][y % 9] & (16 >> (x % 6))
-            ):
-                letters[x] += rect(
-                    a, b, 8.5, 8.5, [c.ink, c.accent, c.blue[2]][y // 9], 1.6
-                )
-    body += "".join(
-        group(col, 0.45 + i * 0.043, "fade") for i, col in enumerate(letters)
+        body += group(line, i * 0.017, "fade")
+    if commits is None:
+        body += c.text(621, 208, "N/A", 72, c.accent, True, "middle")
+    else:
+        digits = str(commits)
+        cols = len(digits) * 6 - 1
+        step = min(21, 393 // cols)
+        for i, digit in enumerate(digits):
+            for y, bits in enumerate(DIGITS[int(digit)]):
+                for x in range(5):
+                    if bits & (16 >> x):
+                        col = i * 6 + x
+                        square = rect(
+                            621 + (col - cols / 2) * step,
+                            164 + (y - 3.5) * step,
+                            step - 3,
+                            step - 3,
+                            c.blue[4 - y // 3],
+                            3,
+                        )
+                        body += group(
+                            square, 0.12 + col * 1.25 / cols + y * 0.04, "pop"
+                        )
+    body += c.text(621, 297, "Public commits", 32, c.ink, True, "middle", True)
+    return c.svg(
+        f"Cherish Kumar Satpathy · {commits if commits is not None else 'Unavailable'} public commits",
+        body,
+        392,
     )
-    return c.svg("Cherish Kumar Satpathy", body, 358, 18)
