@@ -56,7 +56,7 @@ def fetch_log():
 
 
 def history(rows):
-    sections = ['<h3 align="center">Public commit history</h3>']
+    sections = []
     for year in sorted({r["date"][:4] for r in rows}, reverse=True):
         lines = [f"<details><summary><strong>{year}</strong></summary>", "<ul>"]
         for r in rows:

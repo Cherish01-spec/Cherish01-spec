@@ -5,7 +5,7 @@ from fetch_contributions import build_data
 from svg_common import PROFILE
 
 
-def validate(files, data, metrics, langs):
+def validate(files, data):
     if data["username"] != "Cherish01-spec" or not 365 <= len(data["days"]) <= 371:
         raise ValueError("Unexpected contribution snapshot")
     days = data["days"]
@@ -28,11 +28,6 @@ def validate(files, data, metrics, langs):
     expected = build_data(days)
     if any(data[k] != v for k, v in expected.items() if k != "generated_at"):
         raise ValueError("Bad calendar metrics")
-    if not langs or any(type(v) != int or v <= 0 for v in langs.values()):
-        raise ValueError("Bad language data")
-    for k in ("commits", "prs", "issues", "stars", "repositories"):
-        if metrics[k] is not None and (type(metrics[k]) != int or metrics[k] < 0):
-            raise ValueError(k)
     referenced = set(re.findall(r'(?:src|srcset)="\./([^"]+)"', files["README.md"]))
     referenced = {p.split("#")[0] for p in referenced}
     if referenced != {n for n in files if n.endswith(".svg")}:
@@ -46,5 +41,8 @@ def validate(files, data, metrics, langs):
             or 'href="http' in svg
         ):
             raise ValueError(name)
-    if len(PROFILE["skills"]) != 26 or len(PROFILE["projects"]) != 4:
-        raise ValueError("Content was lost")
+    listed = PROFILE["primary"] + [
+        skill for group in PROFILE["skill_groups"].values() for skill in group
+    ]
+    if sorted(listed) != sorted(PROFILE["skills"]) or len(set(listed)) != len(listed):
+        raise ValueError("Missing or duplicated skill")

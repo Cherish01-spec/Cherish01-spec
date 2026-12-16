@@ -1,26 +1,19 @@
 {
   "bio": [
-    "Hi there! 👋 I'm Cherish",
-    "I am a passionate AI/ML Developer and Computer Vision Enthusiast.",
-    "Exploring the frontiers of Deep Learning, Generative AI, and LLMs.",
-    "Building intelligent systems and conversational agents.",
-    "Always eager to learn new tech and solve complex problems.",
-    "\"Transforming data into intelligent insights!\""
+    "I build Python applications that turn questions into SQL queries and use computer vision to analyze images and video."
   ],
   "experience": [
     [
       "DRDO - Integrated Test Range (ITR)",
       "Chandipur, Odisha, India",
       "AI/ML Summer Trainee",
-      "Researched and developed a Deep Learning and Computer Vision pipeline for multi-class brain tumor classification using MRI imaging data.",
-      "Explored and applied YOLOv8-based computer vision techniques for real-time image segmentation and classification tasks."
+      "Developed a deep learning pipeline for multi-class brain tumor classification from MRI scans. Explored YOLOv8 for real-time image segmentation and classification."
     ],
     [
       "Tata Steel Ltd.",
       "Jamshedpur, India",
       "Software Engineer Intern",
-      "Designed and deployed an AI-powered data analysis chatbot and dashboard capable of interacting with structured CSV data through a conversational interface.",
-      "Integrated LLM APIs and executed comprehensive data preprocessing, data cleaning, and database integration to improve operational efficiency of the chatbot."
+      "Designed and deployed a chatbot and dashboard for querying CSV data in plain language. Integrated LLM APIs and a database, and cleaned and preprocessed the data."
     ]
   ],
   "skills": [
@@ -54,27 +47,71 @@
   "projects": [
     [
       "ai-business-intelligence-chatbot",
-      "AI Business Intelligence",
-      "Ask questions in plain English, generate SQL and visualize PostgreSQL results.",
-      "Python  /  PostgreSQL"
+      "PostgreSQL question answering",
+      "A Streamlit app turns questions into PostgreSQL queries, retries failed queries using database feedback and charts the results with Plotly.",
+      "Python  /  PostgreSQL",
+      "src/backend/ai_agent.py",
+      "SQL generation"
     ],
     [
       "Brain_Tumor_Detection",
-      "Brain Tumor Detection",
-      "Segment brain tumors in MRI scans with YOLOv8 and explore results in Streamlit.",
-      "PyTorch  /  OpenCV"
+      "Brain MRI segmentation",
+      "A Streamlit prototype overlays YOLOv8 segmentation masks on MRI scans and includes an OpenCV fallback for finding bright regions.",
+      "PyTorch  /  OpenCV",
+      "src/inference.py",
+      "Inference pipeline"
     ],
     [
       "YOLO-Object-Detection",
-      "YOLO Object Detection",
-      "Detect and count objects in images, video or a live camera feed with YOLOv3.",
-      "Python  /  Tkinter"
+      "Live object counter",
+      "A Python desktop app uses OpenCV and YOLOv3 to count objects by class in images, videos and webcam feeds.",
+      "Python  /  Tkinter",
+      "app.py",
+      "Detection loop"
     ],
     [
       "HEXAFY",
       "HEXAFY",
-      "Browse courses and internships on a site with a certificate verification page.",
+      "A front-end prototype for browsing courses and internships with simulated certificate verification.",
       "HTML  /  CSS  /  JavaScript"
     ]
+  ],
+  "skill_groups": {
+    "Machine learning": [
+      "Machine Learning",
+      "Image Classification",
+      "PyTorch",
+      "Scikit-Learn",
+      "NumPy",
+      "Pandas"
+    ],
+    "Language models": [
+      "Generative AI",
+      "LLMs",
+      "RAG",
+      "Prompt Engineering",
+      "AI Agents",
+      "NLP",
+      "Embeddings"
+    ],
+    "Data and APIs": [
+      "MySQL",
+      "MongoDB",
+      "FastAPI",
+      "Vector Databases",
+      "REST APIs"
+    ],
+    "Development": [
+      "Git",
+      "GitHub",
+      "Docker"
+    ]
+  },
+  "primary": [
+    "Python",
+    "PostgreSQL",
+    "Computer Vision",
+    "Deep Learning",
+    "LLM APIs"
   ]
 }
