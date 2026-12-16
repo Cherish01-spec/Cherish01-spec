@@ -22,7 +22,14 @@ class ProfileTests(unittest.TestCase):
             PROFILE["bio"] + PROFILE["skills"] + sum(PROFILE["experience"], [])
         ):
             self.assertIn(value, text)
-        self.assertEqual(6, text.count("<a href="))
+        log = read("data/public-log.json")
+        self.assertEqual(6 + len(log), text.count("<a href="))
+        self.assertEqual(len(set(r["date"][:4] for r in log)), text.count("<details>"))
+        for row in log:
+            section = text.split("<strong>" + row["date"][:4] + "</strong>")[1].split(
+                "</details>"
+            )[0]
+            self.assertIn(row["sha"], section)
         self.assertEqual(15, text.count("<picture>"))
         for project in PROFILE["projects"]:
             self.assertIn("github.com/Cherish01-spec/" + project[0], text)
@@ -31,7 +38,8 @@ class ProfileTests(unittest.TestCase):
         for theme in ("dark", "light"):
             art = self.files[f"assets/{theme}/header.svg"]
             self.assertEqual(96, art.count('xml:space="preserve"'))
-            self.assertIn("Public commits", art)
+            self.assertIn("$ git log", art)
+            self.assertNotIn("Public commits", art)
             self.assertNotIn("@Cherish01-spec", art)
             for layout in ("", "mobile/"):
                 grid = self.files[f"assets/{theme}/{layout}languages.svg"]

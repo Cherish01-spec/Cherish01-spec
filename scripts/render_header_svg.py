@@ -4,21 +4,8 @@ from html import escape
 from xml.etree import ElementTree
 from svg_common import ROOT, group, rect
 
-DIGITS = [
-    [14, 17, 17, 17, 17, 17, 14],
-    [4, 12, 4, 4, 4, 4, 14],
-    [14, 17, 1, 2, 4, 8, 31],
-    [30, 1, 1, 14, 1, 1, 30],
-    [2, 6, 10, 18, 31, 2, 2],
-    [31, 16, 16, 30, 1, 1, 30],
-    [14, 16, 16, 30, 17, 17, 14],
-    [31, 1, 2, 4, 8, 8, 8],
-    [14, 17, 17, 14, 17, 17, 14],
-    [14, 17, 17, 15, 1, 1, 14],
-]
 
-
-def render(c, commits):
+def render(c, rows_log):
     portrait = ElementTree.parse(ROOT / "cherish-ascii.svg")
     rows = portrait.findall(".//{*}g/{*}text")
     if len(rows) != 96:
@@ -31,31 +18,22 @@ def render(c, commits):
             f'lengthAdjust="spacingAndGlyphs">{escape(row.text)}</text>'
         )
         body += group(line, i * 0.017, "fade")
-    if commits is None:
-        body += c.text(621, 208, "N/A", 72, c.accent, True, "middle")
-    else:
-        digits = str(commits)
-        cols = len(digits) * 6 - 1
-        step = min(21, 393 // cols)
-        for i, digit in enumerate(digits):
-            for y, bits in enumerate(DIGITS[int(digit)]):
-                for x in range(5):
-                    if bits & (16 >> x):
-                        col = i * 6 + x
-                        square = rect(
-                            621 + (col - cols / 2) * step,
-                            164 + (y - 3.5) * step,
-                            step - 3,
-                            step - 3,
-                            c.blue[4 - y // 3],
-                            3,
-                        )
-                        body += group(
-                            square, 0.12 + col * 1.25 / cols + y * 0.04, "pop"
-                        )
-    body += c.text(621, 297, "Public commits", 32, c.ink, True, "middle", True)
-    return c.svg(
-        f"Cherish Kumar Satpathy · {commits if commits is not None else 'Unavailable'} public commits",
-        body,
-        392,
-    )
+
+    mobile = c.w < 600
+    if mobile:
+        body = '<g transform="translate(66 0) scale(.75)">' + body + "</g>"
+    x, y = (22, 325) if mobile else (407, 52)
+    body += c.text(x, y, "$ git log", 23, c.accent, True, mono=True)
+    for i, r in enumerate(rows_log[:3]):
+        top = y + 45 + i * 103
+        item = rect(x, top - 12, 12, 12, c.blue[3], 2)
+        item += c.text(x + 25, top, r["sha"][:7], 17, c.accent, True, mono=True)
+        item += c.text(x + 116, top, r["date"], 16, c.muted, mono=True)
+        subject = r["subject"]
+        limit = 34 if mobile else 39
+        if len(subject) > limit:
+            subject = subject[: limit - 1] + "…"
+        item += c.text(x + 25, top + 29, subject, 17, c.ink, True)
+        item += c.text(x + 25, top + 54, r["repo"].split("/")[-1], 16, c.muted)
+        body += group(item, 0.4 + i * 0.5)
+    return c.svg("Cherish Kumar Satpathy · Latest public commits", body, y + 339)
