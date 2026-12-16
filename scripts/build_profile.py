@@ -11,7 +11,7 @@ import render_heatmap_svg as calendar
 from validate_profile import validate
 from public_log import fetch_log, history
 
-WIDE = {"divider"}
+WIDE = {"year-calendar"}
 ROOT_ART = {"contrib-heatmap"}
 URLS = {
     "portfolio": "https://www.cherishkumarsatpathy.me/",
@@ -70,7 +70,7 @@ def year_label(days):
     )
 
 
-def divider(c, days):
+def year_calendar(c, days):
     """Sunday-first GitHub grid. Leave future dates and last year's cells blank."""
     from datetime import date
     from svg_common import group, rect
@@ -105,7 +105,7 @@ def readme(data, log):
         "<h1>Cherish Kumar Satpathy</h1>",
         f'<p><strong>AI/ML Developer</strong> · <a href="{URLS["portfolio"]}">Portfolio</a></p>',
         f'<p>{escape(PROFILE["bio"][0])}</p>',
-        picture("divider", year_label(year_days(data))),
+        picture("year-calendar", year_label(year_days(data))),
         "<h2>Selected projects</h2>",
     ]
     for repo, title, desc, _, src, label in PROFILE["projects"][:3]:
@@ -177,7 +177,7 @@ def build(refresh=False):
                 json.dumps(value, indent=2, ensure_ascii=False) + "\n"
             )
     for theme in ("dark", "light"):
-        files[path("divider", theme)] = divider(Card(theme), year_days(data))
+        files[path("year-calendar", theme)] = year_calendar(Card(theme), year_days(data))
         for mobile in (False, True):
             c = Card(theme, 420 if mobile else 840)
             files[path("header", theme, mobile)] = header.render(c, log)

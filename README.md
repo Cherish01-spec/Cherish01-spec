@@ -6,7 +6,7 @@
 
 <p>I build Python applications that turn questions into SQL queries and use computer vision to analyze images and video.</p>
 
-<picture><source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/dark/divider.svg#still"><source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="./assets/light/divider.svg#still"><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/divider.svg"><img width="840" src="./assets/light/divider.svg" alt="306 contributions in 2026 through 2026-12-16"></picture>
+<picture><source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/dark/year-calendar.svg#still"><source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="./assets/light/year-calendar.svg#still"><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/year-calendar.svg"><img width="840" src="./assets/light/year-calendar.svg" alt="306 contributions in 2026 through 2026-12-16"></picture>
 
 <h2>Selected projects</h2>
 

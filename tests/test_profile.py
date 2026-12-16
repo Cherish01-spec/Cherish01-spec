@@ -47,7 +47,7 @@ class ProfileTests(unittest.TestCase):
             days = [
                 d for d in data["days"] if d["date"][:4] == data["range"]["end"][:4]
             ]
-            art = ET.fromstring(self.files[f"assets/{theme}/divider.svg"])
+            art = ET.fromstring(self.files[f"assets/{theme}/year-calendar.svg"])
             cells = art.findall(".//{*}g")
             self.assertEqual(len(days), len(cells))
             self.assertIn(
