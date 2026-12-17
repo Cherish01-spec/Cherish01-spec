@@ -6,7 +6,7 @@
 
 <p>I build Python applications that turn questions into SQL queries and use computer vision to analyze images and video.</p>
 
-<picture><source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/dark/year-calendar.svg#still"><source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="./assets/light/year-calendar.svg#still"><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/year-calendar.svg"><img width="840" src="./assets/light/year-calendar.svg" alt="317 contributions in 2026 through 2026-12-16"></picture>
+<picture><source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/dark/year-calendar.svg#still"><source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="./assets/light/year-calendar.svg#still"><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/year-calendar.svg"><img width="840" src="./assets/light/year-calendar.svg" alt="325 contributions in 2026 through 2026-12-17"></picture>
 
 <h2>Selected projects</h2>
 
@@ -47,7 +47,7 @@ Designed and deployed a chatbot and dashboard for querying CSV data in plain lan
 
 <p><a href="https://github.com/Cherish01-spec/HEXAFY">HEXAFY</a> · A front-end prototype for browsing courses and internships with simulated certificate verification.</p>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/dark/mobile/contrib-heatmap.svg#still"><source media="(max-width: 600px) and (prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="./assets/light/mobile/contrib-heatmap.svg#still"><source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./contrib-heatmap.svg#still"><source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="./assets/light/contrib-heatmap.svg#still"><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/dark/mobile/contrib-heatmap.svg"><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/light/mobile/contrib-heatmap.svg"><source media="(prefers-color-scheme: dark)" srcset="./contrib-heatmap.svg"><img width="840" src="./assets/light/contrib-heatmap.svg" alt="GitHub contributions from 2025-12-14 to 2026-12-16"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/dark/mobile/contrib-heatmap.svg#still"><source media="(max-width: 600px) and (prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="./assets/light/mobile/contrib-heatmap.svg#still"><source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./contrib-heatmap.svg#still"><source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="./assets/light/contrib-heatmap.svg#still"><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/dark/mobile/contrib-heatmap.svg"><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/light/mobile/contrib-heatmap.svg"><source media="(prefers-color-scheme: dark)" srcset="./contrib-heatmap.svg"><img width="840" src="./assets/light/contrib-heatmap.svg" alt="GitHub contributions from 2025-12-14 to 2026-12-17"></picture>
 
 <details><summary>Public commit history by year</summary>
 
@@ -55,6 +55,7 @@ Designed and deployed a chatbot and dashboard for querying CSV data in plain lan
 
 <details><summary><strong>2026</strong></summary>
 <ul>
+<li><code>2026-12-16</code> <a href="https://github.com/Cherish01-spec/Cherish01-spec/commit/2f01ee3a3821cc8060e07eea97e228cf1ca7c643"><code>2f01ee3</code></a> chore: refresh contribution graph [skip ci] · <small>Cherish01-spec/Cherish01-spec</small></li>
 <li><code>2026-12-16</code> <a href="https://github.com/Cherish01-spec/Cherish01-spec/commit/b97330a4fdbdefe7b9aeb09887dceb174eea9601"><code>b97330a</code></a> chore: refresh contribution graph [skip ci] · <small>Cherish01-spec/Cherish01-spec</small></li>
 <li><code>2026-12-16</code> <a href="https://github.com/Cherish01-spec/Cherish01-spec/commit/f918604af338ff5a5373c5faa223d9fbd3b5ce32"><code>f918604</code></a> Merge branch &#x27;main&#x27; of https://github.com/Cherish01-spec/Cherish01-spec · <small>Cherish01-spec/Cherish01-spec</small></li>
 <li><code>2026-12-16</code> <a href="https://github.com/Cherish01-spec/Cherish01-spec/commit/df87192ee911f98b1d977ccf6e1c636e4ce75b0e"><code>df87192</code></a> Add technology stack rendering and validation to profile · <small>Cherish01-spec/Cherish01-spec</small></li>
