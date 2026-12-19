@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-19",
+    "repo": "Cherish01-spec/nexuslink-url-shortener",
+    "sha": "c94250288a5e064c6581bf6ebc54c1794b2d877d",
+    "subject": "build: update npm install commands for backend and frontend in vercel config"
+  },
+  {
+    "date": "2026-12-19",
+    "repo": "Cherish01-spec/nexuslink-url-shortener",
+    "sha": "1c042bb431806e89791c5012e1b811f17a0628f7",
+    "subject": "Initial release: NexusLink URL shortener"
+  },
+  {
+    "date": "2026-12-18",
+    "repo": "Cherish01-spec/Cherish01-spec",
+    "sha": "d739f426da4ca061c64664afe691a524b90fe095",
+    "subject": "chore: refresh contribution graph [skip ci]"
+  },
+  {
     "date": "2026-12-17",
     "repo": "Cherish01-spec/Cherish01-spec",
     "sha": "3f2e98baa317418e5574285e81b18f7a8cb566a6",
@@ -754,30 +772,6 @@
     "repo": "Cherish01-spec/Cherish01-spec.github.io",
     "sha": "635f16eafce218adab86ba7eca77fa5baf2f65c3",
     "subject": "Initial commit"
-  },
-  {
-    "date": "2026-04-14",
-    "repo": "Cherish01-spec/nexuslink",
-    "sha": "667464c921eb63595f5669ccc056ea4d68678734",
-    "subject": "Update API endpoint URL for fetch request"
-  },
-  {
-    "date": "2026-04-14",
-    "repo": "Cherish01-spec/nexuslink",
-    "sha": "a16facdc0dc731aec28a51a95c3791bf49714622",
-    "subject": "Connect frontend to live production Render API"
-  },
-  {
-    "date": "2026-04-14",
-    "repo": "Cherish01-spec/nexuslink",
-    "sha": "d691d7de58154f71ccaccbdd2e70df92e0d13905",
-    "subject": "Add Dockerfile for Render deployment"
-  },
-  {
-    "date": "2026-04-14",
-    "repo": "Cherish01-spec/nexuslink",
-    "sha": "9019efbd24079cb653443373b7b090c029c558f0",
-    "subject": "Initial commit - Production ready URL Shortener"
   },
   {
     "date": "2026-04-02",
