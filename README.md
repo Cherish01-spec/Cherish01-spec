@@ -6,7 +6,7 @@
 
 <p>I build Python applications that turn questions into SQL queries and use computer vision to analyze images and video.</p>
 
-<picture><source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/dark/year-calendar.svg#still"><source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="./assets/light/year-calendar.svg#still"><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/year-calendar.svg"><img width="840" src="./assets/light/year-calendar.svg" alt="322 contributions in 2026 through 2026-12-19"></picture>
+<picture><source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/dark/year-calendar.svg#still"><source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="./assets/light/year-calendar.svg#still"><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/year-calendar.svg"><img width="840" src="./assets/light/year-calendar.svg" alt="327 contributions in 2026 through 2026-12-20"></picture>
 
 <h2>Selected projects</h2>
 
@@ -47,7 +47,7 @@ Designed and deployed a chatbot and dashboard for querying CSV data in plain lan
 
 <p><a href="https://github.com/Cherish01-spec/HEXAFY">HEXAFY</a> · A front-end prototype for browsing courses and internships with simulated certificate verification.</p>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/dark/mobile/contrib-heatmap.svg#still"><source media="(max-width: 600px) and (prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="./assets/light/mobile/contrib-heatmap.svg#still"><source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./contrib-heatmap.svg#still"><source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="./assets/light/contrib-heatmap.svg#still"><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/dark/mobile/contrib-heatmap.svg"><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/light/mobile/contrib-heatmap.svg"><source media="(prefers-color-scheme: dark)" srcset="./contrib-heatmap.svg"><img width="840" src="./assets/light/contrib-heatmap.svg" alt="GitHub contributions from 2025-12-14 to 2026-12-19"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/dark/mobile/contrib-heatmap.svg#still"><source media="(max-width: 600px) and (prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="./assets/light/mobile/contrib-heatmap.svg#still"><source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./contrib-heatmap.svg#still"><source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="./assets/light/contrib-heatmap.svg#still"><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/dark/mobile/contrib-heatmap.svg"><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/light/mobile/contrib-heatmap.svg"><source media="(prefers-color-scheme: dark)" srcset="./contrib-heatmap.svg"><img width="840" src="./assets/light/contrib-heatmap.svg" alt="GitHub contributions from 2025-12-21 to 2026-12-20"></picture>
 
 <details><summary>Public commit history by year</summary>
 
@@ -55,6 +55,11 @@ Designed and deployed a chatbot and dashboard for querying CSV data in plain lan
 
 <details><summary><strong>2026</strong></summary>
 <ul>
+<li><code>2026-12-19</code> <a href="https://github.com/Cherish01-spec/nexuslink-url-shortener/commit/611110bf44c22df22e59517e102f43b8b2621c4e"><code>611110b</code></a> feat: replace icon library with Lucide icons and update styles across components · <small>Cherish01-spec/nexuslink-url-shortener</small></li>
+<li><code>2026-12-19</code> <a href="https://github.com/Cherish01-spec/nexuslink-url-shortener/commit/54e2f181ffe77e7a3d503a790a11cdca9d9b5fe1"><code>54e2f18</code></a> fix: update animation handling for scissors icon and improve styles · <small>Cherish01-spec/nexuslink-url-shortener</small></li>
+<li><code>2026-12-19</code> <a href="https://github.com/Cherish01-spec/nexuslink-url-shortener/commit/2574eed0ad186c18160a81fa8586e5fde9351931"><code>2574eed</code></a> feat: enhance animations and styles for PaperBackdrop component · <small>Cherish01-spec/nexuslink-url-shortener</small></li>
+<li><code>2026-12-19</code> <a href="https://github.com/Cherish01-spec/nexuslink-url-shortener/commit/a878e9bbb1c2c467e974b801d6bd910c00399208"><code>a878e9b</code></a> Refactor ScissorsIcon component and enhance styles · <small>Cherish01-spec/nexuslink-url-shortener</small></li>
+<li><code>2026-12-19</code> <a href="https://github.com/Cherish01-spec/Cherish01-spec/commit/cce50a8e1e2c69cebe4ae1fab26b7965a189ce18"><code>cce50a8</code></a> chore: refresh contribution graph [skip ci] · <small>Cherish01-spec/Cherish01-spec</small></li>
 <li><code>2026-12-19</code> <a href="https://github.com/Cherish01-spec/nexuslink-url-shortener/commit/c94250288a5e064c6581bf6ebc54c1794b2d877d"><code>c942502</code></a> build: update npm install commands for backend and frontend in vercel config · <small>Cherish01-spec/nexuslink-url-shortener</small></li>
 <li><code>2026-12-19</code> <a href="https://github.com/Cherish01-spec/nexuslink-url-shortener/commit/1c042bb431806e89791c5012e1b811f17a0628f7"><code>1c042bb</code></a> Initial release: NexusLink URL shortener · <small>Cherish01-spec/nexuslink-url-shortener</small></li>
 <li><code>2026-12-18</code> <a href="https://github.com/Cherish01-spec/Cherish01-spec/commit/d739f426da4ca061c64664afe691a524b90fe095"><code>d739f42</code></a> chore: refresh contribution graph [skip ci] · <small>Cherish01-spec/Cherish01-spec</small></li>
