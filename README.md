@@ -6,7 +6,7 @@
 
 <p>I build Python applications that turn questions into SQL queries and use computer vision to analyze images and video.</p>
 
-<picture><source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/dark/year-calendar.svg#still"><source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="./assets/light/year-calendar.svg#still"><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/year-calendar.svg"><img width="840" src="./assets/light/year-calendar.svg" alt="337 contributions in 2026 through 2026-12-21"></picture>
+<picture><source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/dark/year-calendar.svg#still"><source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="./assets/light/year-calendar.svg#still"><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/year-calendar.svg"><img width="840" src="./assets/light/year-calendar.svg" alt="338 contributions in 2026 through 2026-12-22"></picture>
 
 <h2>Selected projects</h2>
 
@@ -47,7 +47,7 @@ Designed and deployed a chatbot and dashboard for querying CSV data in plain lan
 
 <p><a href="https://github.com/Cherish01-spec/HEXAFY">HEXAFY</a> · A front-end prototype for browsing courses and internships with simulated certificate verification.</p>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/dark/mobile/contrib-heatmap.svg#still"><source media="(max-width: 600px) and (prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="./assets/light/mobile/contrib-heatmap.svg#still"><source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./contrib-heatmap.svg#still"><source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="./assets/light/contrib-heatmap.svg#still"><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/dark/mobile/contrib-heatmap.svg"><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/light/mobile/contrib-heatmap.svg"><source media="(prefers-color-scheme: dark)" srcset="./contrib-heatmap.svg"><img width="840" src="./assets/light/contrib-heatmap.svg" alt="GitHub contributions from 2025-12-21 to 2026-12-21"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/dark/mobile/contrib-heatmap.svg#still"><source media="(max-width: 600px) and (prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="./assets/light/mobile/contrib-heatmap.svg#still"><source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./contrib-heatmap.svg#still"><source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="./assets/light/contrib-heatmap.svg#still"><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/dark/mobile/contrib-heatmap.svg"><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/light/mobile/contrib-heatmap.svg"><source media="(prefers-color-scheme: dark)" srcset="./contrib-heatmap.svg"><img width="840" src="./assets/light/contrib-heatmap.svg" alt="GitHub contributions from 2025-12-21 to 2026-12-22"></picture>
 
 <details><summary>Public commit history by year</summary>
 
@@ -55,6 +55,7 @@ Designed and deployed a chatbot and dashboard for querying CSV data in plain lan
 
 <details><summary><strong>2026</strong></summary>
 <ul>
+<li><code>2026-12-21</code> <a href="https://github.com/Cherish01-spec/Cherish01-spec/commit/2a8b5bee3fa424f2d921a91c27f0feb1c82a79f5"><code>2a8b5be</code></a> chore: refresh contribution graph [skip ci] · <small>Cherish01-spec/Cherish01-spec</small></li>
 <li><code>2026-12-21</code> <a href="https://github.com/Cherish01-spec/vento-ecommerce-platform/commit/0123d6342fadae366406489ce788f50e3ead7255"><code>0123d63</code></a> feat(auth): implement authentication context, role-based access, and demo credentials flow · <small>Cherish01-spec/vento-ecommerce-platform</small></li>
 <li><code>2026-12-21</code> <a href="https://github.com/Cherish01-spec/vento-ecommerce-platform/commit/11fd311b02731eb9facb6d0fb640131b2f534524"><code>11fd311</code></a> feat: add collections data and UI components for store navigation · <small>Cherish01-spec/vento-ecommerce-platform</small></li>
 <li><code>2026-12-21</code> <a href="https://github.com/Cherish01-spec/vento-ecommerce-platform/commit/5632070abc1ae8492a4efef5a89eed84e02f7a82"><code>5632070</code></a> Add new Vento icons and logos for light and dark themes · <small>Cherish01-spec/vento-ecommerce-platform</small></li>
