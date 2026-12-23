@@ -1,5 +1,101 @@
 [
   {
+    "date": "2026-12-23",
+    "repo": "Cherish01-spec/vento-ecommerce-platform",
+    "sha": "6560b9d43df8ccb8d5720baf6eb5573382ce9dd6",
+    "subject": "feat: enhance authentication flow with support for form submissions and demo mode warmup"
+  },
+  {
+    "date": "2026-12-23",
+    "repo": "Cherish01-spec/vento-ecommerce-platform",
+    "sha": "93a5e93ceaf63a877966fcf768134bdf66c99927",
+    "subject": "Refactor styles for improved theme transitions and accessibility"
+  },
+  {
+    "date": "2026-12-23",
+    "repo": "Cherish01-spec/vento-ecommerce-platform",
+    "sha": "58d6066089a00aa02898ea6eef51247ed9e30f17",
+    "subject": "Refactor loading skeletons across dashboard components and enhance loading experience"
+  },
+  {
+    "date": "2026-12-22",
+    "repo": "Cherish01-spec/vento-ecommerce-platform",
+    "sha": "c5deeac047b2f89f4913ca6f6ad4e4f75a391af4",
+    "subject": "style: adjust z-index values for map frame, toast, and site header for improved layering"
+  },
+  {
+    "date": "2026-12-22",
+    "repo": "Cherish01-spec/vento-ecommerce-platform",
+    "sha": "e58f6c135561016b99be45ee331f18eee7638163",
+    "subject": "feat: enhance authentication and session management with bearer tokens and improved user data handling"
+  },
+  {
+    "date": "2026-12-22",
+    "repo": "Cherish01-spec/vento-ecommerce-platform",
+    "sha": "4cabf4dfdddeded90291c163004c5eb924a7a436",
+    "subject": "Refactor code structure for improved readability and maintainability"
+  },
+  {
+    "date": "2026-12-22",
+    "repo": "Cherish01-spec/vento-ecommerce-platform",
+    "sha": "aee595d40e63a44f946e6183f0b712ae8e3f4f4f",
+    "subject": "docs: update README to clarify backend structure and Vercel Express app location"
+  },
+  {
+    "date": "2026-12-22",
+    "repo": "Cherish01-spec/vento-ecommerce-platform",
+    "sha": "2553e378b04501d5e149a7f8b071e5b781038107",
+    "subject": "refactor: remove API handler file as it is no longer needed"
+  },
+  {
+    "date": "2026-12-22",
+    "repo": "Cherish01-spec/vento-ecommerce-platform",
+    "sha": "09caf61ace506033b75e85c763be2b29362b82c2",
+    "subject": "Export default Express app in src/app.js for Vercel"
+  },
+  {
+    "date": "2026-12-22",
+    "repo": "Cherish01-spec/vento-ecommerce-platform",
+    "sha": "db66ec3b14f5f919597fa74036f952580e1b2a49",
+    "subject": "feat: add entry point to start backend server and handle lifecycle"
+  },
+  {
+    "date": "2026-12-22",
+    "repo": "Cherish01-spec/vento-ecommerce-platform",
+    "sha": "92191f7749b5ae76f2e46c82ca6755578b22c16b",
+    "subject": "feat: add vercel configuration file"
+  },
+  {
+    "date": "2026-12-22",
+    "repo": "Cherish01-spec/vento-ecommerce-platform",
+    "sha": "b501e91ef79fc0581929514c540bc08b4e5d57a3",
+    "subject": "feat: initialize Express application with middleware, error handling, and server entry point"
+  },
+  {
+    "date": "2026-12-22",
+    "repo": "Cherish01-spec/vento-ecommerce-platform",
+    "sha": "3ff732fa259cff6564a7a3d5bf827d904daa4c16",
+    "subject": "documentation & version control"
+  },
+  {
+    "date": "2026-12-22",
+    "repo": "Cherish01-spec/vento-ecommerce-platform",
+    "sha": "a6110a74877f5d542426b0faa0400bb86148dc29",
+    "subject": "perf(frontend): optimize mobile performance, reduce bundle size, and improve Lighthouse scores"
+  },
+  {
+    "date": "2026-12-22",
+    "repo": "Cherish01-spec/Cherish01-spec",
+    "sha": "5309a4b2c48241f7bf43836cc50d2302c50edd17",
+    "subject": "chore: refresh contribution graph [skip ci]"
+  },
+  {
+    "date": "2026-12-22",
+    "repo": "Cherish01-spec/vento-ecommerce-platform",
+    "sha": "37e20e228e88b9ef73f6561cd06d1c4e2c8e88fb",
+    "subject": "chore: remove obsolete test files and unused asset images"
+  },
+  {
     "date": "2026-12-21",
     "repo": "Cherish01-spec/Cherish01-spec",
     "sha": "2a8b5bee3fa424f2d921a91c27f0feb1c82a79f5",
