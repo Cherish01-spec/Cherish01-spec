@@ -6,7 +6,7 @@
 
 <p>I build Python applications that turn questions into SQL queries and use computer vision to analyze images and video.</p>
 
-<picture><source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/dark/year-calendar.svg#still"><source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="./assets/light/year-calendar.svg#still"><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/year-calendar.svg"><img width="840" src="./assets/light/year-calendar.svg" alt="355 contributions in 2026 through 2026-12-28"></picture>
+<picture><source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/dark/year-calendar.svg#still"><source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="./assets/light/year-calendar.svg#still"><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/year-calendar.svg"><img width="840" src="./assets/light/year-calendar.svg" alt="360 contributions in 2026 through 2026-12-29"></picture>
 
 <h2>Selected projects</h2>
 
@@ -47,7 +47,7 @@ Designed and deployed a chatbot and dashboard for querying CSV data in plain lan
 
 <p><a href="https://github.com/Cherish01-spec/HEXAFY">HEXAFY</a> · A front-end prototype for browsing courses and internships with simulated certificate verification.</p>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/dark/mobile/contrib-heatmap.svg#still"><source media="(max-width: 600px) and (prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="./assets/light/mobile/contrib-heatmap.svg#still"><source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./contrib-heatmap.svg#still"><source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="./assets/light/contrib-heatmap.svg#still"><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/dark/mobile/contrib-heatmap.svg"><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/light/mobile/contrib-heatmap.svg"><source media="(prefers-color-scheme: dark)" srcset="./contrib-heatmap.svg"><img width="840" src="./assets/light/contrib-heatmap.svg" alt="GitHub contributions from 2025-12-28 to 2026-12-28"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/dark/mobile/contrib-heatmap.svg#still"><source media="(max-width: 600px) and (prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="./assets/light/mobile/contrib-heatmap.svg#still"><source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./contrib-heatmap.svg#still"><source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="./assets/light/contrib-heatmap.svg#still"><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/dark/mobile/contrib-heatmap.svg"><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/light/mobile/contrib-heatmap.svg"><source media="(prefers-color-scheme: dark)" srcset="./contrib-heatmap.svg"><img width="840" src="./assets/light/contrib-heatmap.svg" alt="GitHub contributions from 2025-12-28 to 2026-12-29"></picture>
 
 <details><summary>Public commit history by year</summary>
 
@@ -55,6 +55,7 @@ Designed and deployed a chatbot and dashboard for querying CSV data in plain lan
 
 <details><summary><strong>2026</strong></summary>
 <ul>
+<li><code>2026-12-28</code> <a href="https://github.com/Cherish01-spec/Cherish01-spec/commit/ff4bc23947335ca4383c23e19e5d96f5980ca420"><code>ff4bc23</code></a> chore: refresh contribution graph [skip ci] · <small>Cherish01-spec/Cherish01-spec</small></li>
 <li><code>2026-12-28</code> <a href="https://github.com/Cherish01-spec/Cipher_Ai/commit/53586db8a6384bb122e23c45e47d1d645b624012"><code>53586db</code></a> feat: add InstallApp component for PWA installation prompts · <small>Cherish01-spec/Cipher_Ai</small></li>
 <li><code>2026-12-27</code> <a href="https://github.com/Cherish01-spec/Cipher_Ai/commit/ad6320f810f2141932dd1181f5c51118d39eab25"><code>ad6320f</code></a> refactor: remove unused import and update navigation links for improved functionality · <small>Cherish01-spec/Cipher_Ai</small></li>
 <li><code>2026-12-27</code> <a href="https://github.com/Cherish01-spec/Cipher_Ai/commit/ad38782f398723b917b1968ebd0085bcbc06f834"><code>ad38782</code></a> Add new icons and screenshots; implement Navigation component for landing and creator pages · <small>Cherish01-spec/Cipher_Ai</small></li>
