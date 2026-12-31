@@ -36,6 +36,18 @@ def png(name, x, y, size):
     return f'<image x="{x}" y="{y}" width="{size}" height="{size}" xlink:href="data:image/png;base64,{data}"/>'
 
 
+def employer_icon(company, x, y, size):
+    marks = {"DRDO - Integrated Test Range (ITR)": "drdo", "Tata Steel Ltd.": "tata"}
+    if company in marks:
+        return png(marks[company], x, y, size)
+    return (
+        f'<g transform="translate({x} {y}) scale({size / 32})" fill="none" '
+        'stroke="#28629a" stroke-width="2" stroke-linejoin="round">'
+        '<path d="M3 29H29M6 29V4H20V29M20 12H26V29M11 29V23H15V29"/>'
+        '<path d="M10 9H12M14 9H16M10 13H12M14 13H16M10 17H12M14 17H16"/></g>'
+    )
+
+
 class Card:
     def __init__(self, theme, width=840):
         self.w = width

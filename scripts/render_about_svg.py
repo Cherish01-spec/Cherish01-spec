@@ -1,4 +1,4 @@
-from svg_common import group, rect, png, PROFILE
+from svg_common import group, rect, PROFILE, employer_icon
 
 
 def entry(c, y, end, content, delay):
@@ -38,7 +38,7 @@ def experience(c):
     y = 100
     for i, (org, city, role, *details) in enumerate(PROFILE["experience"]):
         start = y - 6
-        block = png(["drdo", "tata"][i], 64, y - 15, 40)
+        block = employer_icon(org, 64, y - 15, 40)
         heading, y = c.paragraph(
             120, y, org, 24 if mobile else 52, 18 if mobile else 23, 25, bold=True
         )
@@ -59,4 +59,4 @@ def experience(c):
             y -= 15
         y += 52
         body += entry(c, start, y - 6 if i == 0 else 0, block, i * 1.6)
-    return c.svg("Experience at DRDO and Tata Steel", body, y - 20, 36)
+    return c.svg("Internships", body, y - 20, 36)

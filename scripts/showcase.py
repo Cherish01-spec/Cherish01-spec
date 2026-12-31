@@ -1,16 +1,21 @@
 """Static GitHub profile cards. Build with python scripts/build_profile.py."""
 
+from base64 import b64encode
 from html import escape
-from svg_common import PROFILE, Card, png
+from svg_common import ROOT, PROFILE, Card, employer_icon
 from render_stack_svg import TOOLS
-from math import sin, cos, exp, pi
+from math import sin, cos, pi
 
+HEADLINE = "Python Developer / AI & Machine Learning"
 BASE = "https://github.com/Cherish01-spec"
 SITE = "https://cherishkumarsatpathy.me/"
 LINKEDIN = "https://www.linkedin.com/in/cherish-kumar-satpathy-057287307/"
 CIPHER = "Cipher_Ai"
+CIPHER_DEMO = "https://cipher-ai-opal.vercel.app/#login"
 YOLO = "YOLO-Object-Detection"
-PROJECTS = (CIPHER, YOLO)
+NEXUS = "nexuslink-url-shortener"
+NEXUS_DEMO = "https://nexuslink-url-shortener.vercel.app/"
+PROJECTS = (CIPHER, YOLO, NEXUS)
 INK, MUTED, WHITE = "#171920", "#b3bfc2", "#f5f8fa"
 EDGE = "#303a3c"
 DIR = "assets/showcase/"
@@ -63,24 +68,86 @@ def hero(m):
     w, h = (420, 228) if m else (840, 296)
     defs = gradient("bg", "#191f27", "#10191b")
     body = rect(0, 0, w, h, 0, "url(#bg)")
-    # A folded ribbon of dots with two bright ridges.
+    # Sample the original halftone once. Motion never changes the grid or
+    # reveals the zero-opacity dots outside the original silhouette.
+    pitch = h / 1.85
+
+    def dot_style(i, phase, dim):
+        a = i / 33
+        v = (
+            0.11 + 0.89 * (0.5 + 0.5 * cos(2 * pi * phase - 3.3 * a * 1.85)) ** 4
+        ) * a**1.65
+        if dim:
+            v *= 0.32
+        radius = (0.38 + 3.65 * v**0.55) * (0.64 if m else 1)
+        return radius, v**0.55 if v >= 0.018 else 0
+
+    # Share peak styles across dots with the same resting size/opacity.
+    peaks = {}
+    body += '<g id="still"><g id="dots" fill="#e3f4f0">'
     for j in range(h // 10 + 1):
         y = j * 10
-        for i in range(34):
-            a = i / 33
-            x = w - 323 + i * 10 + (j % 2) * 5
-            if m:
-                x = w - 158 + i * 5
-            if x > w + 3:
+        dim = m and y > 122
+        phase = y / pitch
+        # The upper-right lights first. A small horizontal offset curves
+        # the front as it passes through the middle of the pattern.
+        lag = -12 + 8.0 * y / h
+        body += f'<g style="--row:{lag:.3f}s">'
+        for i in range(1, 34):
+            x = w - 158 + i * 5 if m else w - 323 + i * 10 + (j % 2) * 5
+            if x > w + 3 or dot_style(i, 3.3 * i / 33 * 1.85 / (2 * pi), dim)[1] == 0:
                 continue
-            phase = y / h * 2 * pi - 3.3 * a
-            v = (0.11 + 0.89 * (0.5 + 0.5 * cos(phase * 1.85)) ** 4) * a**1.65
-            if m and y > 122:
-                v *= 0.32
-            if v < 0.018:
-                continue
-            radius = (0.38 + 3.65 * v**0.55) * (0.64 if m else 1)
-            body += f'<circle cx="{x}" cy="{y}" r="{radius:.1f}" fill="#e3f4f0" opacity="{v**.55:.2f}"/>'
+            radius, alpha = dot_style(i, phase, dim)
+            classes = ""
+            if alpha:
+                key = (round(radius, 1), round(alpha, 2))
+                level = peaks.setdefault(key, len(peaks))
+                classes = f"p{level} c{i}"
+                if alpha > 0.32 and (i + 2 * j) % 3:
+                    classes += " breathe"
+            body += f'<circle class="{classes}" cx="{x}" cy="{y}" r="{radius:.1f}" opacity="{alpha:.2f}"/>'
+        body += "</g>"
+    body += "</g></g>"
+    rules = []
+    for (r, a), level in peaks.items():
+        peak = r * (1.055 + 0.035 * a)
+        light = min(1, a * 1.22 + 0.035)
+        rules.append(
+            f".p{level}{{--base:{r}px;--rest:{a};--peak:{peak:.3f}px;--light:{light:.3f}}}"
+        )
+    for i in range(1, 34):
+        offset = 1.55 * (1 - i / 33) + 0.05 * sin(i * 1.4)
+        rules.append(f".c{i}{{--col:{offset:.3f}s;--breath:{-(i*1.73)%6-6:.2f}s}}")
+    defs += (
+        """<style>
+@media (prefers-reduced-motion: no-preference) {
+  #dots circle[class^="p"] {
+    animation: light 12s ease-in-out infinite;
+    animation-delay: calc(var(--row) + var(--col));
+  }
+  @supports (animation-composition: add) {
+   #dots circle.breathe {
+    animation-composition: replace, add;
+    animation-name: light, breathe;
+    animation-duration: 12s, 6s;
+    animation-delay: calc(var(--row) + var(--col)), calc(var(--row) + var(--breath));
+   }
+  }
+  @keyframes light {
+    0%, 26%, 100% { r:var(--base); opacity:var(--rest); fill:#e3f4f0 }
+    12% { r:var(--peak); opacity:var(--light); fill:#f6fffd }
+  }
+  @keyframes breathe {
+    0%,100% { r:0px; opacity:0 }
+    50% { r:.06px; opacity:.035 }
+  }
+"""
+        + "".join(rules)
+        + """
+}
+#still:target #dots circle { animation:none }
+</style>"""
+    )
     if m:
         body += label(22, 56, "Cherish Kumar", 35, WHITE, True, False, -1.4) + label(
             22, 94, "Satpathy", 35, WHITE, True, False, -1.4
@@ -91,7 +158,7 @@ def hero(m):
     body += label(
         x,
         132 if m else 166,
-        "Python Developer  /  AI & Machine Learning",
+        HEADLINE,
         16 if m else 21,
         "#d1dfdf",
         True,
@@ -138,38 +205,101 @@ def footer(y, title, desc, w):
     )
 
 
-def purple(w):
-    b = rect(0, 0, w, 320, 0, "url(#violet)")
-    b += label(30, 67, "Cipher AI", 46, WHITE, True, False, -1.5) + label(
-        31, 107, "Ask about PDFs, photos and web results.", 22, "#e0d8ff"
+def site_preview(w, project):
+    """Fit the captured live pages to the preview without stretching them."""
+    cipher = project == "cipher"
+    title = "Cipher AI" if cipher else "NexusLink"
+    colors = ("#6842f1", "#3821be") if cipher else ("#285f9c", "#142e50")
+    mobile = w == 420
+    pad = 12 if mobile else 20
+    width = w - 2 * pad
+    top = 74 if mobile else 84
+    # Match the 16:10 workspace. On mobile trim only the empty space below the composer.
+    height = 610 if mobile else 500
+    h = top + height + pad
+    defs = gradient("frame", *colors)
+    defs += f'<clipPath id="screen">{rect(pad,top,width,height,12,"white")}</clipPath>'
+    body = rect(0, 0, w, h, 0, "url(#frame)")
+    body += label(
+        pad + 6,
+        47 if mobile else 54,
+        title,
+        32 if mobile else 38,
+        WHITE,
+        True,
+        False,
+        -1,
     )
-    bars = []
-    count = (w - 40) // 4 + 1
-    for i in range(count):
-        t = i / (count - 1)
-        amp = sum(
-            a * exp(-(((t - p) / d) ** 2))
-            for p, d, a in [
-                (0.08, 0.05, 26),
-                (0.23, 0.04, 54),
-                (0.32, 0.055, 33),
-                (0.51, 0.07, 46),
-                (0.68, 0.03, 31),
-                (0.82, 0.055, 62),
-                (0.96, 0.025, 42),
-            ]
+    x = w - pad - 162
+    y = (top - 40) // 2
+    body += rect(x, y, 162, 40, 10, WHITE)
+    body += label(x + 16, y + 26, "Open demo", 18, INK, True) + icon(
+        "out", x + 127, y + 10, INK, 20
+    )
+
+    def screen(name, x=pad, y=top, sw=width, sh=height):
+        data = b64encode((ROOT / "assets" / project / name).read_bytes()).decode(
+            "ascii"
         )
-        dy = 4 + amp * (0.43 + 0.57 * abs(sin(i * 2.13) * cos(i * 0.47)))
-        bars.append(f"M{20+4*i} {240-dy:.1f}v{2*dy:.1f}")
-    b += f'<path d="{"".join(bars)}" stroke="url(#sound)" stroke-width="2.6" stroke-linecap="round"/>'
-    b += footer(320, "Cipher AI", "Search the web without leaving your chat.", w)
+        return (
+            f'<image x="{x}" y="{y}" width="{sw}" height="{sh}" '
+            f'preserveAspectRatio="xMidYMin slice" xlink:href="data:image/jpeg;base64,{data}"/>'
+        )
+
+    body += '<g id="still" clip-path="url(#screen)">'
+    landing = "mobile-landing" if mobile else "landing"
+    body += screen(landing + ".jpg")
+    if cipher:
+        next_frame = screen("mobile-chat.jpg" if mobile else "workspace.jpg")
+        if not mobile:
+            next_frame += '<g id="chat" opacity="0">' + screen("chat.jpg") + "</g>"
+            defs += """<style>
+@media (prefers-reduced-motion: no-preference) {
+  #chat { animation: chat 18s ease-in-out infinite }
+  @keyframes chat { 0%,60%,100% {opacity:0} 66%,96% {opacity:1} }
+}
+</style>"""
+    else:
+        # Only the URL input changes. Bounds are from the two live captures.
+        x, y, sw, sh = (34, 279, 328, 44) if mobile else (326, 517, 480, 50)
+        scale = 1 if mobile else width / 1280
+        next_frame = screen(
+            landing + "-input.jpg",
+            pad + x * scale,
+            top + y * scale,
+            sw * scale,
+            sh * scale,
+        )
+    body += '<g id="next" opacity="0">' + next_frame + "</g></g>"
+    duration, start = (18, 28) if cipher and not mobile else (12, 40)
+    defs += f"""<style>
+@media (prefers-reduced-motion: no-preference) {{
+  #next {{ animation: demo {duration}s ease-in-out infinite }}
+  @keyframes demo {{ 0%,{start}%,100% {{opacity:0}} {start+6}%,94% {{opacity:1}} }}
+}}
+#still:target #next, #still:target #chat {{ animation:none }}
+</style>"""
+    return svg(w, h, title + " — Open demo", body, defs)
+
+
+def site_source(w, title, description, accent):
     return svg(
         w,
-        439,
-        "Cipher AI",
-        b,
-        gradient("violet", "#6842f1", "#3821be")
-        + gradient("sound", "#d3baff", "#ffe19a"),
+        98,
+        title + " source code",
+        rect(0, 0, w, 98, 0, "#181f26")
+        + rect(18, 16, 30, 30, 8, accent)
+        + icon("repo", 21, 19, INK)
+        + label(60, 39, title + " on GitHub", 20, WHITE, True)
+        + icon("out", w - 42, 21, MUTED, 20)
+        + label(
+            18,
+            76,
+            description,
+            17 if w == 420 else 19,
+            MUTED,
+        ),
+        r=12,
     )
 
 
@@ -319,7 +449,10 @@ def topics_card(w):
 def internships(w):
     small = w == 420
     step = 196 if small else 150
-    body = rect(0, 0, w, step * 2, 0, "url(#bg)")
+    jobs = PROFILE["experience"]
+    heights = [step if len(job) > 3 else 124 for job in jobs]
+    height = sum(heights)
+    body = rect(0, 0, w, height, 0, "url(#bg)")
     summaries = [
         (
             "Built an MRI classification pipeline and",
@@ -327,16 +460,18 @@ def internships(w):
         ),
         ("Built a chatbot and dashboard to query", "CSV data in plain language."),
     ]
-    for i, (company, location, role, _) in enumerate(PROFILE["experience"]):
-        y = i * step
+    for i, (company, location, role, *details) in enumerate(jobs):
+        y = sum(heights[:i])
         if i:
             body += rect(20, y, w - 40, 1, 0, "#35404b")
         size = 60 if small else 90
         x = 16 if small else 26
-        top = y + (22 if small else 30)
-        body += rect(x, top, size, size, 16, "#ffffff") + png(
-            ("drdo", "tata")[i], x + 5, top + 5, size - 10
+        top = y + (22 if small else (heights[i] - size) // 2)
+        body += rect(x, top, size, size, 16, "#ffffff") + employer_icon(
+            company, x + 5, top + 5, size - 10
         )
+        if not details and not small:
+            y += 15
         tx = x + size + 16
         body += label(tx, y + 40, company, 18 if small else 23, WHITE, True)
         body += label(tx, y + 68, role, 17 if small else 19, "#91d8c3", True)
@@ -350,19 +485,21 @@ def internships(w):
             'text-anchor="start"',
             'text-anchor="start"' if small else 'text-anchor="end"',
         )
+        if not details:
+            continue
         if small:
             for j, line in enumerate(summaries[i]):
                 body += label(18, y + 133 + j * 25, line, 18, WHITE)
         else:
             body += label(tx, y + 107, " ".join(summaries[i]), 18, MUTED)
-    return svg(w, step * 2, "Internships", body, gradient("bg", "#1c2730", "#11191f"))
+    return svg(w, height, "Internships", body, gradient("bg", "#1c2730", "#11191f"))
 
 
 def showcase():
     files = {}
     parts = ["<!-- Generated by scripts/showcase.py via scripts/build_profile.py -->"]
 
-    def add(name, alt, art, url=None, mobile=None):
+    def picture(name, alt, art, url=None, mobile=None):
         path = DIR + name + ".svg"
         files[path] = art
         img = f'<img src="./{path}" alt="{escape(alt)}">'
@@ -370,13 +507,23 @@ def showcase():
             narrow = DIR + "mobile/" + name + ".svg"
             files[narrow] = mobile
             img = f'<picture><source media="(max-width: 767px)" srcset="./{narrow}">{img}</picture>'
+        if name in ("hero", "cipher", "nexuslink"):
+            # Some browsers ignore motion preferences inside embedded SVGs.
+            sources = (
+                f'<source media="(max-width: 767px) and (prefers-reduced-motion: reduce)" srcset="./{narrow}#still">'
+                f'<source media="(prefers-reduced-motion: reduce)" srcset="./{path}#still">'
+            )
+            img = img.replace("<picture>", "<picture>" + sources)
         if url:
             img = f'<a href="{url}">{img}</a>'
-        parts.append(f'<p align="center">{img}</p>')
+        return img
+
+    def add(*args, **kwargs):
+        parts.append(f'<p align="center">{picture(*args, **kwargs)}</p>')
 
     add(
         "hero",
-        "Cherish Kumar Satpathy | Python Developer | AI & Machine Learning. I build AI chat apps and tools that detect and count objects in images and video.",
+        f"Cherish Kumar Satpathy | {HEADLINE}. I build AI chat apps and tools that detect and count objects in images and video.",
         hero(False),
         mobile=hero(True),
     )
@@ -416,12 +563,31 @@ def showcase():
         mobile=topics_card(420),
     )
     parts.append("**PROJECTS**")
-    add(
+
+    def website_card(name, title, url, repo, description, accent):
+        demo = picture(
+            name,
+            title + " — Open the live demo",
+            site_preview(840, name),
+            url,
+            site_preview(420, name),
+        )
+        source = picture(
+            name + "-source",
+            title + " on GitHub — " + description,
+            site_source(840, title, description, accent),
+            BASE + "/" + repo,
+            site_source(420, title, description, accent),
+        )
+        parts.append(f'<p align="center">{demo}<br>{source}</p>')
+
+    website_card(
         "cipher",
-        "Cipher AI - Ask about PDFs and photos or search the web in a chat.",
-        purple(840),
-        BASE + "/" + CIPHER,
-        purple(500),
+        "Cipher AI",
+        CIPHER_DEMO,
+        CIPHER,
+        "Ask about PDFs, photos and web results.",
+        "#c9baff",
     )
     add(
         "counter",
@@ -429,6 +595,14 @@ def showcase():
         yellow(840),
         BASE + "/" + YOLO,
         yellow(500),
+    )
+    website_card(
+        "nexuslink",
+        "NexusLink",
+        NEXUS_DEMO,
+        NEXUS,
+        "Create short links that expire in 24 hours.",
+        "#ffcf64",
     )
     add(
         "explore",

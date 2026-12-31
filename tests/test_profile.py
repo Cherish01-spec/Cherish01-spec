@@ -21,7 +21,7 @@ class ProfileTests(unittest.TestCase):
         images = doc.select("img")
         self.assertEqual(
             [Path(img["src"]).stem for img in images],
-            "hero website internships stack skills cipher counter explore linkedin".split(),
+            "hero website internships stack skills cipher cipher-source counter nexuslink nexuslink-source explore linkedin".split(),
         )
         for image in images:
             self.assertTrue(image["alt"])
@@ -38,9 +38,52 @@ class ProfileTests(unittest.TestCase):
             [
                 github + "/Cipher_Ai",
                 github + "/YOLO-Object-Detection",
+                github + "/nexuslink-url-shortener",
                 github + "?tab=repositories",
             ],
         )
+
+    def test_cipher_dashboard(self):
+        doc = BeautifulSoup(self.files["README.md"], "html.parser")
+        preview = doc.find("img", src="./assets/showcase/cipher.svg")
+        links = preview.find_parent("p").find_all("a")
+        self.assertEqual(
+            [a["href"] for a in links],
+            [
+                "https://cipher-ai-opal.vercel.app/#login",
+                "https://github.com/Cherish01-spec/Cipher_Ai",
+            ],
+        )
+        for prefix, count in [("", 3), ("mobile/", 2)]:
+            root = ET.fromstring(self.files[f"assets/showcase/{prefix}cipher.svg"])
+            images = root.findall(".//{*}image")
+            self.assertEqual(len(images), count)
+            for img in images:
+                self.assertEqual(img.get("preserveAspectRatio"), "xMidYMin slice")
+                self.assertTrue(
+                    img.get("{http://www.w3.org/1999/xlink}href").startswith(
+                        "data:image/jpeg;base64,"
+                    )
+                )
+            self.assertIn(
+                f"assets/showcase/{prefix}cipher.svg#still", self.files["README.md"]
+            )
+
+    def test_nexuslink_preview(self):
+        doc = BeautifulSoup(self.files["README.md"], "html.parser")
+        card = doc.find("img", src="./assets/showcase/nexuslink.svg").find_parent("p")
+        self.assertEqual(
+            [a["href"] for a in card.find_all("a")],
+            [
+                "https://nexuslink-url-shortener.vercel.app/",
+                "https://github.com/Cherish01-spec/nexuslink-url-shortener",
+            ],
+        )
+        for layout in ("", "mobile/"):
+            path = f"assets/showcase/{layout}nexuslink.svg"
+            root = ET.fromstring(self.files[path])
+            self.assertEqual(len(root.findall(".//{*}image")), 2)
+            self.assertIn(path + "#still", self.files["README.md"])
 
     def test_profile_cards(self):
         from svg_common import PROFILE
@@ -109,7 +152,7 @@ class ProfileTests(unittest.TestCase):
         text = doc.get_text(" ", strip=True)
         for term in (
             "Cherish Kumar Satpathy",
-            "Python Developer",
+            "Python Developer / AI & Machine Learning",
             "LinkedIn",
             "Cipher AI",
             "YOLO Object Detection",
@@ -144,6 +187,29 @@ class ProfileTests(unittest.TestCase):
         with self.assertRaises(TimeoutError):
             build(True)
         self.assertEqual(self.files, build())
+
+    def test_hero_motion(self):
+        for layout in ("", "mobile/"):
+            svg = self.files[f"assets/showcase/{layout}hero.svg"]
+            root = ET.fromstring(svg)
+            dots = root.find(".//{*}g[@id='dots']")
+            rows = dots.findall("{*}g")
+            self.assertGreater(len({r.get("style") for r in rows}), 12)
+            self.assertGreater(len(dots.findall(".//{*}circle")), 500)
+            self.assertNotIn("translate", svg)
+            self.assertNotIn("<filter", svg)
+            self.assertIn("prefers-reduced-motion: no-preference", svg)
+            self.assertIn("animation-duration: 12s, 6s", svg)
+            self.assertIn("#still:target #dots circle", svg)
+            circles = dots.findall(".//{*}circle")
+            breathing = [c for c in circles if "breathe" in c.get("class", "")]
+            self.assertTrue(0 < len(breathing) < len(circles))
+            for dot in circles:
+                self.assertEqual(bool(dot.get("class")), float(dot.get("opacity")) > 0)
+            self.assertFalse(dots.findall(".//{*}text"))
+            self.assertIn(
+                f"assets/showcase/{layout}hero.svg#still", self.files["README.md"]
+            )
 
     def test_motion(self):
         for name, svg in self.files.items():
