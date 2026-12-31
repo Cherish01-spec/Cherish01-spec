@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 64" width="420" height="64" font-family="Arial, Helvetica, sans-serif">
+<title>LinkedIn</title>
+<defs><clipPath id="bounds"><rect x="0" y="0" width="420" height="64" rx="12" fill="white" stroke="none"/></clipPath></defs>
+<g clip-path="url(#bounds)"><rect x="0" y="0" width="420" height="64" rx="0" fill="#171e24" stroke="none"/><path transform="translate(20 20) scale(1.000)" d="M5 10V20M5 5V5.5M10 20V10M10 14C11 8 19 8 19 14V20" fill="none" stroke="#aedaff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="60" y="39" font-size="20" letter-spacing="0" font-weight="700" text-anchor="start" fill="#f5f8fa">LinkedIn</text><path transform="translate(376 21) scale(0.917)" d="M5 19L19 5M6 5H19V18" fill="none" stroke="#b3bfc2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="0.5" y="0.5" width="419" height="63" rx="12" fill="none" stroke="#303a3c"/>
+</svg>

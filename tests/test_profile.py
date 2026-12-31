@@ -21,7 +21,7 @@ class ProfileTests(unittest.TestCase):
         images = doc.select("img")
         self.assertEqual(
             [Path(img["src"]).stem for img in images],
-            "hero website cipher counter explore linkedin".split(),
+            "hero website internships stack skills cipher counter explore linkedin".split(),
         )
         for image in images:
             self.assertTrue(image["alt"])
@@ -41,6 +41,26 @@ class ProfileTests(unittest.TestCase):
                 github + "?tab=repositories",
             ],
         )
+
+    def test_profile_cards(self):
+        from svg_common import PROFILE
+        from showcase import STACK
+
+        for prefix in ("assets/showcase/", "assets/showcase/mobile/"):
+            cards = [
+                ET.fromstring(self.files[prefix + name + ".svg"])
+                for name in ("internships", "stack", "skills")
+            ]
+            text = " ".join(" ".join(card.itertext()) for card in cards)
+            for item in PROFILE["skills"] + [
+                v for job in PROFILE["experience"] for v in job[:3]
+            ]:
+                self.assertIn(item, text)
+            self.assertEqual(len(cards[0].findall(".//{*}image")), 2)
+            self.assertEqual(len(cards[1].findall(".//{*}text")), len(STACK))
+        for name, content in self.files.items():
+            if name.startswith("assets/showcase/") and "/mobile/" not in name:
+                self.assertEqual(ET.fromstring(content).get("width"), "840", name)
 
     def test_squares(self):
         for theme in ("dark", "light"):

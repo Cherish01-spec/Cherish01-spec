@@ -4,12 +4,22 @@
 
 <p align="center"><a href="https://cherishkumarsatpathy.me/"><picture><source media="(max-width: 767px)" srcset="./assets/showcase/mobile/website.svg"><img src="./assets/showcase/website.svg" alt="Personal portfolio at cherishkumarsatpathy.me"></picture></a></p>
 
+**INTERNSHIPS**
+
+<p align="center"><picture><source media="(max-width: 767px)" srcset="./assets/showcase/mobile/internships.svg"><img src="./assets/showcase/internships.svg" alt="DRDO - Integrated Test Range (ITR), Chandipur, Odisha, India, AI/ML Summer Trainee | Tata Steel Ltd., Jamshedpur, India, Software Engineer Intern"></picture></p>
+
+**TECH STACK**
+
+<p align="center"><picture><source media="(max-width: 767px)" srcset="./assets/showcase/mobile/stack.svg"><img src="./assets/showcase/stack.svg" alt="Python, PyTorch, Scikit-Learn, NumPy, Pandas, FastAPI, PostgreSQL, MySQL, MongoDB, Git, GitHub, Docker, OpenCV, Streamlit, Plotly, SQLAlchemy, Node.js, Vercel, HTML5, CSS3, JavaScript, React, Tailwind CSS, Vite"></picture></p>
+
+<p align="center"><picture><source media="(max-width: 767px)" srcset="./assets/showcase/mobile/skills.svg"><img src="./assets/showcase/skills.svg" alt="Machine Learning, Deep Learning, Computer Vision, Image Classification, Generative AI, LLMs, Prompt Engineering, AI Agents, NLP, RAG, Embeddings, Vector Databases, REST APIs, LLM APIs"></picture></p>
+
 **PROJECTS**
 
-<p align="center"><a href="https://github.com/Cherish01-spec/Cipher_Ai"><img src="./assets/showcase/cipher.svg" alt="Cipher AI - Ask about PDFs and photos or search the web in a chat."></a></p>
+<p align="center"><a href="https://github.com/Cherish01-spec/Cipher_Ai"><picture><source media="(max-width: 767px)" srcset="./assets/showcase/mobile/cipher.svg"><img src="./assets/showcase/cipher.svg" alt="Cipher AI - Ask about PDFs and photos or search the web in a chat."></picture></a></p>
 
-<p align="center"><a href="https://github.com/Cherish01-spec/YOLO-Object-Detection"><img src="./assets/showcase/counter.svg" alt="YOLO Object Detection — Count objects by class across 80 COCO labels in images, video and webcam feeds."></a></p>
+<p align="center"><a href="https://github.com/Cherish01-spec/YOLO-Object-Detection"><picture><source media="(max-width: 767px)" srcset="./assets/showcase/mobile/counter.svg"><img src="./assets/showcase/counter.svg" alt="YOLO Object Detection — Count objects by class across 80 COCO labels in images, video and webcam feeds."></picture></a></p>
 
-<p align="center"><a href="https://github.com/Cherish01-spec?tab=repositories"><img src="./assets/showcase/explore.svg" alt="Explore All Repositories"></a></p>
+<p align="center"><a href="https://github.com/Cherish01-spec?tab=repositories"><picture><source media="(max-width: 767px)" srcset="./assets/showcase/mobile/explore.svg"><img src="./assets/showcase/explore.svg" alt="Explore All Repositories"></picture></a></p>
 
-<p align="center"><a href="https://www.linkedin.com/in/cherish-kumar-satpathy-057287307/"><img src="./assets/showcase/linkedin.svg" alt="LinkedIn"></a></p>
+<p align="center"><a href="https://www.linkedin.com/in/cherish-kumar-satpathy-057287307/"><picture><source media="(max-width: 767px)" srcset="./assets/showcase/mobile/linkedin.svg"><img src="./assets/showcase/linkedin.svg" alt="LinkedIn"></picture></a></p>

@@ -1,6 +1,8 @@
 """Static GitHub profile cards. Build with python scripts/build_profile.py."""
 
 from html import escape
+from svg_common import PROFILE, Card, png
+from render_stack_svg import TOOLS
 from math import sin, cos, exp, pi
 
 BASE = "https://github.com/Cherish01-spec"
@@ -27,7 +29,10 @@ def gradient(name, a, b):
 
 
 def svg(w, h, title, body, defs="", r=16):
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" font-family="Arial, Helvetica, sans-serif">
+    namespace = (
+        ' xmlns:xlink="http://www.w3.org/1999/xlink"' if "xlink:" in body else ""
+    )
+    return f"""<svg xmlns="http://www.w3.org/2000/svg"{namespace} viewBox="0 0 {w} {h}" width="{w}" height="{h}" font-family="Arial, Helvetica, sans-serif">
 <title>{escape(title)}</title>
 <defs>{defs}<clipPath id="bounds">{rect(0,0,w,h,r,"white")}</clipPath></defs>
 <g clip-path="url(#bounds)">{body}</g>
@@ -122,25 +127,26 @@ def row(w, title, desc, kind="repo", accent="#a6cbff", tech=""):
     return svg(w, h, title, body, gradient("row", "#1c232b", "#141b20"), 12)
 
 
-def footer(y, title, desc):
+def footer(y, title, desc, w):
     return (
-        rect(0, y, 500, 119, 0, "#181f26")
+        rect(0, y, w, 119, 0, "#181f26")
         + rect(22, y + 22, 32, 32, 8, "#aedaff")
         + icon("repo", 26, y + 26, INK)
         + label(67, y + 46, title, 23, WHITE, True)
-        + icon("out", 453, y + 27, MUTED)
+        + icon("out", w - 47, y + 27, MUTED)
         + label(23, y + 85, desc, 19, MUTED)
     )
 
 
-def purple():
-    b = rect(0, 0, 500, 320, 0, "url(#violet)")
+def purple(w):
+    b = rect(0, 0, w, 320, 0, "url(#violet)")
     b += label(30, 67, "Cipher AI", 46, WHITE, True, False, -1.5) + label(
         31, 107, "Ask about PDFs, photos and web results.", 22, "#e0d8ff"
     )
     bars = []
-    for i in range(116):
-        t = i / 115
+    count = (w - 40) // 4 + 1
+    for i in range(count):
+        t = i / (count - 1)
         amp = sum(
             a * exp(-(((t - p) / d) ** 2))
             for p, d, a in [
@@ -156,9 +162,9 @@ def purple():
         dy = 4 + amp * (0.43 + 0.57 * abs(sin(i * 2.13) * cos(i * 0.47)))
         bars.append(f"M{20+4*i} {240-dy:.1f}v{2*dy:.1f}")
     b += f'<path d="{"".join(bars)}" stroke="url(#sound)" stroke-width="2.6" stroke-linecap="round"/>'
-    b += footer(320, "Cipher AI", "Search the web without leaving your chat.")
+    b += footer(320, "Cipher AI", "Search the web without leaving your chat.", w)
     return svg(
-        500,
+        w,
         439,
         "Cipher AI",
         b,
@@ -167,8 +173,8 @@ def purple():
     )
 
 
-def yellow():
-    b = rect(0, 0, 500, 320, 0, "url(#sun)")
+def yellow(w):
+    b = rect(0, 0, w, 320, 0, "url(#sun)")
     for i, (name, title, desc, c) in enumerate(
         [
             (
@@ -181,6 +187,21 @@ def yellow():
             ("bars", "Object counts", "Totals and a breakdown by class", "#058558"),
         ]
     ):
+        if w == 840:
+            x = 24 + 268 * i
+            b += rect(x, 36, 256, 256, 15, "#e7a838") + rect(
+                x, 32, 256, 256, 15, "#fffefa"
+            )
+            b += rect(x + 94, 62, 68, 68, 20, c + "19") + icon(name, x + 107, 75, c, 42)
+            b += label(x + 128, 175, title, 25, INK, True, True)
+            lines = [
+                ("From bicycles", "to traffic lights"),
+                ("Image, video", "or live webcam"),
+                ("Totals and a", "breakdown by class"),
+            ][i]
+            for j, line in enumerate(lines):
+                b += label(x + 128, 215 + 25 * j, line, 20, "#555761", False, True)
+            continue
         y = 31 + i * 89
         b += (
             rect(51, y + 4, 398, 76, 11, "#e7a838")
@@ -190,29 +211,151 @@ def yellow():
             + label(118, y + 57, desc, 18, "#555761")
         )
     return svg(
-        500,
+        w,
         439,
         "Object detection in numbers",
         b
         + footer(
-            320, "YOLO Object Detection", "Count objects in each frame with OpenCV."
+            320, "YOLO Object Detection", "Count objects in each frame with OpenCV.", w
         ),
         gradient("sun", "#ffda59", "#f6b633"),
     )
 
 
-def shortcut(name, kind):
-    width = 298 if len(name) > 16 else 254
+def shortcut(name, kind, width):
     return svg(
         width,
-        50,
+        64,
         name,
-        rect(0, 0, width, 50, 0, "#171e24")
-        + icon(kind, 15, 14, "#b9d3e4", 22)
-        + label(width // 2, 31, name, 17, WHITE, True, True)
-        + icon("out", width - 32, 16, MUTED, 17),
-        r=10,
+        rect(0, 0, width, 64, 0, "#171e24")
+        + icon(kind, 20, 20, "#aedaff", 24)
+        + label(60, 39, name, 20, WHITE, True)
+        + icon("out", width - 44, 21, MUTED, 22),
+        r=12,
     )
+
+
+STACK = {
+    **TOOLS,
+    "OpenCV": "opencv",
+    "Streamlit": "streamlit",
+    "Plotly": "plotly",
+    "SQLAlchemy": "sqlalchemy",
+    "Node.js": "nodejs",
+    "Vercel": "vercel",
+    "HTML5": "html5",
+    "CSS3": "css3",
+    "JavaScript": "javascript",
+    "React": "react",
+    "Tailwind CSS": "tailwindcss",
+    "Vite": "vitejs",
+}
+
+TOPICS = [
+    (
+        "brain",
+        "Machine Learning",
+        "Deep Learning",
+        "Computer Vision",
+        "Image Classification",
+    ),
+    ("sparkles", "Generative AI", "LLMs", "Prompt Engineering", "AI Agents"),
+    ("speech-balloon", "NLP", "RAG", "Embeddings"),
+    ("card-file-box", "Vector Databases", "REST APIs", "LLM APIs"),
+]
+
+
+def stack_card(w):
+    cols = w // 140
+    rows = (len(STACK) + cols - 1) // cols
+    h = rows * 116 + 16
+    body = rect(0, 0, w, h, 0, "#11191f")
+    marks = Card("light")
+    for i, (name, slug) in enumerate(STACK.items()):
+        x = 70 + i % cols * 140
+        y = 12 + i // cols * 116
+        body += rect(x - 64, y, 128, 108, 12, "#1c252e", "#303b44")
+        body += rect(x - 29, y + 10, 58, 58, 15, "#f5f8fb") + marks.logo(
+            slug, x - 22, y + 17, 44
+        )
+        body += label(x, y + 92, name, 17, WHITE, True, True)
+    return svg(w, h, "Technology stack", body)
+
+
+def topics_card(w):
+    # Keep conceptual skills separate from product trademarks.
+    body = rect(0, 0, w, 4 * 70, 0, "#151d25")
+    for i, (slug, *skills) in enumerate(TOPICS):
+        y = 70 * i
+        if i:
+            body += rect(18, y, w - 36, 1, 0, EDGE)
+        body += Card("light").logo(slug, 18, y + 16, 38)
+        if w == 420:
+            for j, group in enumerate((skills[:2], skills[2:])):
+                body += label(
+                    70,
+                    y + 29 + j * 23,
+                    "  /  ".join(group),
+                    16,
+                    WHITE if not j else MUTED,
+                )
+        else:
+            x = 72
+            padding = (
+                w
+                - x
+                - 16
+                - 8 * (len(skills) - 1)
+                - sum(len(skill) * 8 for skill in skills)
+            ) / len(skills)
+            for skill in skills:
+                width = len(skill) * 8 + padding
+                body += rect(x, y + 14, width, 42, 11, "#212c36", "#33414d")
+                body += label(x + width / 2, y + 41, skill, 17, WHITE, False, True)
+                x += width + 8
+    return svg(w, 280, "AI, data and APIs", body)
+
+
+def internships(w):
+    small = w == 420
+    step = 196 if small else 150
+    body = rect(0, 0, w, step * 2, 0, "url(#bg)")
+    summaries = [
+        (
+            "Built an MRI classification pipeline and",
+            "explored segmentation with YOLOv8.",
+        ),
+        ("Built a chatbot and dashboard to query", "CSV data in plain language."),
+    ]
+    for i, (company, location, role, _) in enumerate(PROFILE["experience"]):
+        y = i * step
+        if i:
+            body += rect(20, y, w - 40, 1, 0, "#35404b")
+        size = 60 if small else 90
+        x = 16 if small else 26
+        top = y + (22 if small else 30)
+        body += rect(x, top, size, size, 16, "#ffffff") + png(
+            ("drdo", "tata")[i], x + 5, top + 5, size - 10
+        )
+        tx = x + size + 16
+        body += label(tx, y + 40, company, 18 if small else 23, WHITE, True)
+        body += label(tx, y + 68, role, 17 if small else 19, "#91d8c3", True)
+        body += label(
+            tx if small else w - 26,
+            y + 94 if small else y + 40,
+            location,
+            16 if small else 17,
+            MUTED,
+        ).replace(
+            'text-anchor="start"',
+            'text-anchor="start"' if small else 'text-anchor="end"',
+        )
+        if small:
+            for j, line in enumerate(summaries[i]):
+                body += label(18, y + 133 + j * 25, line, 18, WHITE)
+        else:
+            body += label(tx, y + 107, " ".join(summaries[i]), 18, MUTED)
+    return svg(w, step * 2, "Internships", body, gradient("bg", "#1c2730", "#11191f"))
 
 
 def showcase():
@@ -257,25 +400,49 @@ def showcase():
             "#eff5ef",
         ),
     )
+    parts.append("**INTERNSHIPS**")
+    add(
+        "internships",
+        " | ".join(", ".join(job[:3]) for job in PROFILE["experience"]),
+        internships(840),
+        mobile=internships(420),
+    )
+    parts.append("**TECH STACK**")
+    add("stack", ", ".join(STACK), stack_card(840), mobile=stack_card(420))
+    add(
+        "skills",
+        ", ".join(skill for _, *group in TOPICS for skill in group),
+        topics_card(840),
+        mobile=topics_card(420),
+    )
     parts.append("**PROJECTS**")
     add(
         "cipher",
         "Cipher AI - Ask about PDFs and photos or search the web in a chat.",
-        purple(),
+        purple(840),
         BASE + "/" + CIPHER,
+        purple(500),
     )
     add(
         "counter",
         "YOLO Object Detection — Count objects by class across 80 COCO labels in images, video and webcam feeds.",
-        yellow(),
+        yellow(840),
         BASE + "/" + YOLO,
+        yellow(500),
     )
     add(
         "explore",
         "Explore All Repositories",
-        shortcut("Explore All Repositories", "repo"),
+        shortcut("Explore All Repositories", "repo", 840),
         BASE + "?tab=repositories",
+        shortcut("Explore All Repositories", "repo", 420),
     )
-    add("linkedin", "LinkedIn", shortcut("LinkedIn", "linkedin"), LINKEDIN)
+    add(
+        "linkedin",
+        "LinkedIn",
+        shortcut("LinkedIn", "linkedin", 840),
+        LINKEDIN,
+        shortcut("LinkedIn", "linkedin", 420),
+    )
     files["README.md"] = "\n\n".join(parts) + "\n"
     return files
