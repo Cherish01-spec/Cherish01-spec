@@ -30,13 +30,15 @@ def validate(files, data):
         raise ValueError("Bad calendar metrics")
     referenced = set(re.findall(r'(?:src|srcset)="\./([^"]+)"', files["README.md"]))
     referenced = {p.split("#")[0] for p in referenced}
-    if referenced != {n for n in files if n.endswith(".svg")}:
+    if referenced != {n for n in files if n.startswith("assets/showcase/")}:
         raise ValueError("Missing or unused SVG")
-    for name in referenced:
-        svg = files[name]
-        ET.fromstring(svg)
+    for name, svg in files.items():
+        if not name.endswith(".svg"):
+            continue
+        root = ET.fromstring(svg)
         if (
-            "prefers-reduced-motion" not in svg
+            not root.get("viewBox")
+            or (name not in referenced and "prefers-reduced-motion" not in svg)
             or "<script" in svg
             or 'href="http' in svg
         ):

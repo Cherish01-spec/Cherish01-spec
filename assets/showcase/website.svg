@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 88" width="840" height="88" font-family="Arial, Helvetica, sans-serif">
+<title>cherishkumarsatpathy.me</title>
+<defs><linearGradient id="row" x2="1" y2=".7"><stop stop-color="#1c232b"/><stop offset="1" stop-color="#141b20"/></linearGradient><clipPath id="bounds"><rect x="0" y="0" width="840" height="88" rx="12" fill="white" stroke="none"/></clipPath></defs>
+<g clip-path="url(#bounds)"><rect x="0" y="0" width="840" height="88" rx="0" fill="url(#row)" stroke="none"/><rect x="28" y="25" width="38" height="38" rx="10" fill="#eff5ef" stroke="none"/><path transform="translate(35 32) scale(1.000)" d="M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M3 12H21M12 3Q4 12 12 21Q20 12 12 3" fill="none" stroke="#171920" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="82" y="40" font-size="22" letter-spacing="0" font-weight="700" text-anchor="start" fill="#f5f8fa">cherishkumarsatpathy.me</text><text x="82" y="65" font-size="18" letter-spacing="0" font-weight="400" text-anchor="start" fill="#b3bfc2">Portfolio and project write-ups</text><path transform="translate(798 33) scale(0.833)" d="M5 19L19 5M6 5H19V18" fill="none" stroke="#b3bfc2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="0.5" y="0.5" width="839" height="87" rx="12" fill="none" stroke="#303a3c"/>
+</svg>

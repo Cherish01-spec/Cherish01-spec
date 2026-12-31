@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 298 50" width="298" height="50" font-family="Arial, Helvetica, sans-serif">
+<title>Explore All Repositories</title>
+<defs><clipPath id="bounds"><rect x="0" y="0" width="298" height="50" rx="10" fill="white" stroke="none"/></clipPath></defs>
+<g clip-path="url(#bounds)"><rect x="0" y="0" width="298" height="50" rx="0" fill="#171e24" stroke="none"/><path transform="translate(15 14) scale(0.917)" d="M6 19V5Q6 3 8 3H19V21H8A2 2 0 0 1 8 17H19M10 7H15M10 10H13" fill="none" stroke="#b9d3e4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="149" y="31" font-size="17" letter-spacing="0" font-weight="700" text-anchor="middle" fill="#f5f8fa">Explore All Repositories</text><path transform="translate(266 16) scale(0.708)" d="M5 19L19 5M6 5H19V18" fill="none" stroke="#b3bfc2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="0.5" y="0.5" width="297" height="49" rx="10" fill="none" stroke="#303a3c"/>
+</svg>

@@ -2,12 +2,11 @@ import sys
 import unittest
 from unittest.mock import patch, Mock
 from pathlib import Path
-from html import unescape
 from xml.etree import ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from render_stack_svg import TOOLS
-from build_profile import build, PROFILE, read
+from build_profile import build, read
 from fetch_contributions import fetch_days, compute_current_streak
 from bs4 import BeautifulSoup
 
@@ -17,25 +16,31 @@ class ProfileTests(unittest.TestCase):
     def setUpClass(cls):
         cls.files = build()
 
-    def test_preserved_content(self):
-        text = unescape(self.files["README.md"])
-        for value in (
-            PROFILE["bio"] + PROFILE["skills"] + sum(PROFILE["experience"], [])
-        ):
-            self.assertIn(value, text)
-        log = read("data/public-log.json")
-        self.assertEqual(8 + len(log), text.count("<a href="))
+    def test_showcase(self):
+        doc = BeautifulSoup(self.files["README.md"], "html.parser")
+        images = doc.select("img")
         self.assertEqual(
-            2 + len(set(r["date"][:4] for r in log)), text.count("<details>")
+            [Path(img["src"]).stem for img in images],
+            "hero website cipher counter explore linkedin".split(),
         )
-        for row in log:
-            section = text.split("<strong>" + row["date"][:4] + "</strong>")[1].split(
-                "</details>"
-            )[0]
-            self.assertIn(row["sha"], section)
-        self.assertEqual(4, text.count("<picture>"))
-        for project in PROFILE["projects"]:
-            self.assertIn("github.com/Cherish01-spec/" + project[0], text)
+        for image in images:
+            self.assertTrue(image["alt"])
+        root = Path(__file__).resolve().parents[1]
+        for name, content in self.files.items():
+            if name.startswith("assets/showcase/") or name == "README.md":
+                self.assertEqual(content, (root / name).read_text("utf8"), name)
+        for link in doc.select("a"):
+            self.assertTrue(link["href"].startswith("https://"))
+            self.assertIsNotNone(link.find("img"))
+        github = "https://github.com/Cherish01-spec"
+        self.assertEqual(
+            [a["href"] for a in doc.select("a") if a["href"].startswith(github)],
+            [
+                github + "/Cipher_Ai",
+                github + "/YOLO-Object-Detection",
+                github + "?tab=repositories",
+            ],
+        )
 
     def test_squares(self):
         for theme in ("dark", "light"):
@@ -72,25 +77,27 @@ class ProfileTests(unittest.TestCase):
                 logos = svg.findall("{*}g")
                 self.assertEqual(len(logos), len(labels))
                 for logo, label in zip(logos, labels):
-                    self.assertTrue(logo.findall(".//{*}image") or logo.findall(".//{*}path"))
+                    self.assertTrue(
+                        logo.findall(".//{*}image") or logo.findall(".//{*}path")
+                    )
                     self.assertEqual(label.get("text-anchor"), "middle")
 
     def test_without_images(self):
         doc = BeautifulSoup(self.files["README.md"], "html.parser")
-        for image in doc.select("picture img"):
-            image.parent.replace_with(image["alt"])
-        for tag in doc.select("details"):
-            tag.decompose()
+        for image in doc.select("img"):
+            image.replace_with(image["alt"])
         text = doc.get_text(" ", strip=True)
-        self.assertIn("Cherish Kumar Satpathy", text)
-        self.assertIn("AI/ML Developer", text)
-        self.assertEqual(len(doc.select("a")), 8)
-        for project in PROFILE["projects"]:
-            self.assertIn(project[2], text)
-        for job in PROFILE["experience"]:
-            self.assertIn(job[2], text)
-        for skill in PROFILE["primary"]:
-            self.assertIn(skill, text)
+        for term in (
+            "Cherish Kumar Satpathy",
+            "Python Developer",
+            "LinkedIn",
+            "Cipher AI",
+            "YOLO Object Detection",
+            "Explore All Repositories",
+        ):
+            self.assertIn(term, text)
+        for link in doc.select("a"):
+            self.assertTrue(link.get_text(strip=True))
 
     def test_streak(self):
         data = read("data/contributions.json")
@@ -123,6 +130,9 @@ class ProfileTests(unittest.TestCase):
             if not name.endswith(".svg"):
                 continue
             root = ET.fromstring(svg)
+            if name.startswith("assets/showcase/"):
+                self.assertIsNone(root.find(".//{*}animate"))
+                continue
             self.assertEqual("still", root.attrib["id"])
             for r in root.findall(".//{*}rect"):
                 self.assertNotEqual(
@@ -131,4 +141,3 @@ class ProfileTests(unittest.TestCase):
                 )
             self.assertIn("svg:target", svg)
             self.assertIn("infinite both", svg)
-            self.assertIn("#still", self.files["README.md"])
