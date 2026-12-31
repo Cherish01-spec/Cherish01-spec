@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026-12-31",
+    "repo": "Cherish01-spec/Cherish01-spec",
+    "sha": "8aa4d744bf14aefc959caf91ed6efed7398f34df",
+    "subject": "chore: refresh contribution graph [skip ci]"
+  },
+  {
+    "date": "2026-12-31",
+    "repo": "Cherish01-spec/Cherish01-spec",
+    "sha": "f1fa0ea978647413664c2b7b437aba0c80abb8ed",
+    "subject": "Add showcase SVGs and refactor profile building scripts"
+  },
+  {
     "date": "2026-12-30",
     "repo": "Cherish01-spec/Cherish01-spec",
     "sha": "11f315366c429f474feeda073b50c6c3ddbed85f",
